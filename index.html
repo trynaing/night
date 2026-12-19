@@ -1,0 +1,5060 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岐朝｜歷史典藏展館</title>
+
+<!--
+════════════════════════════════════
+  素材管理區
+  日後更換圖片、影片及角色連結，
+  只需要修改這裡。
+════════════════════════════════════
+-->
+
+<script>
+const ASSETS = {
+  entrance: "https://i.meee.com.tw/CfhlFJK.png",
+
+  // 首頁影片：填入可直接播放的 MP4 網址
+  homeVideo: "",
+  homeImage: "",
+
+  // 歷史人物肖像
+  portraits: {
+    "殷崇岳": "",
+    "沈素微": "",
+    "梁既舟": "",
+    "裴守川": "",
+    "顧聞簡": "",
+    "陸含章": "",
+    "許長硯": "",
+    "殷聿璋": "",
+    "晏知蘅": "",
+    "殷照闕": "",
+    "謝庭衡": "",
+    "聞人序": "",
+    "褚逢春": "",
+    "霍臨野": "",
+    "商若拙": "",
+    "岑無咎": "",
+    "蕭承晏": ""
+  },
+
+  // 第一回特別展覽
+  exhibition: {
+    cover: "https://i.meee.com.tw/CfhlFJK.png",
+    portrait: "",
+    characterUrl: "",
+    gallery: [
+      "",
+      "",
+      ""
+    ]
+  }
+};
+</script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap');
+
+:root {
+  --bg: #151416;
+  --surface: #1c1b1e;
+  --ink: #e8e3e1;
+  --muted: #a19a9c;
+  --gold: #c1a68a;
+  --red: #984a4d;
+  --line: rgba(222,211,204,.15);
+  --sans: "Noto Sans TC", sans-serif;
+  --serif: "Noto Serif TC", serif;
+  --brush: "Ma Shan Zheng", "Noto Serif TC", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #635453 #151416;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+  background: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,h2,h3,h4,p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: #79504c;
+  color: white;
+}
+
+.shell {
+  width: min(1100px, calc(100% - 72px));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: .24em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  margin: 24px 0;
+}
+
+.text-button {
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--gold);
+  border-bottom: 1px solid var(--line);
+  transition: .2s;
+}
+
+.text-button:hover {
+  border-color: var(--gold);
+  color: white;
+}
+
+.section-title {
+  margin: 12px 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.section-intro {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 720px;
+  line-height: 2.1;
+}
+
+/* ═══════════════════════════════
+   入館海報
+═══════════════════════════════ */
+
+#entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  min-height: 100svh;
+  background: #0d0c0e;
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity .8s, visibility .8s;
+}
+
+#entrance.departed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.poster-art {
+  position: absolute;
+  inset: 0;
+  background-size: auto 100%;
+  background-position: 78% center;
+  background-repeat: no-repeat;
+}
+
+.poster-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      #0d0c0e 0%,
+      rgba(13,12,14,.96) 16%,
+      rgba(13,12,14,.65) 34%,
+      transparent 65%),
+    linear-gradient(0deg,
+      rgba(13,12,14,.85),
+      transparent 30%);
+}
+
+.poster-top {
+  position: absolute;
+  top: 6%;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: .24em;
+  color: #d0c4bb;
+}
+
+.poster-content {
+  position: absolute;
+  top: 50%;
+  left: 9%;
+  transform: translateY(-50%);
+  width: 39%;
+}
+
+.poster-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b8a69b;
+  font-size: 12px;
+  letter-spacing: .28em;
+}
+
+.poster-label::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: #a98c75;
+}
+
+.poster-title {
+  font-family: var(--brush);
+  font-size: clamp(94px, 14vw, 200px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -.06em;
+  color: #e3d9cf;
+  margin: 20px 0;
+  white-space: nowrap;
+}
+
+.poster-name {
+  font-family: var(--serif);
+  font-size: clamp(23px, 3vw, 39px);
+  letter-spacing: .3em;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* 仿朱砂篆印：不使用平面單色紅底 */
+
+.imperial-seal {
+  display: inline-flex;
+  width: 39px;
+  height: 43px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  font-family: var(--brush);
+  font-size: 27px;
+  color: #e6c6ae;
+  letter-spacing: 0;
+  border: 3px double #b77364;
+  border-radius: 2px 4px 2px 3px;
+  background:
+    radial-gradient(ellipse at 20% 30%,
+      #d3a28b44 0%, transparent 35%),
+    repeating-linear-gradient(
+      37deg, transparent 0px,
+      transparent 3px, #e9c4a51c 4px,
+      transparent 5px),
+    linear-gradient(125deg,
+      #6d2a30, #a34b45 43%,
+      #79343b 75%, #b65c4b);
+  box-shadow: inset 0 0 6px #3d1519;
+}
+
+.imperial-seal::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #dfac8c88;
+  pointer-events: none;
+}
+
+.poster-subtitle {
+  margin-top: 22px;
+  color: #b5a9a3;
+  font-size: 13px;
+  letter-spacing: .22em;
+}
+
+.poster-bottom {
+  position: absolute;
+  bottom: 6%;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.poster-index {
+  font-family: var(--serif);
+  font-size: 40px;
+  color: #c4b4a7;
+  line-height: 1;
+}
+
+.poster-index small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: .2em;
+  margin-top: 12px;
+}
+
+.enter-button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  letter-spacing: .24em;
+  font-size: 13px;
+}
+
+.enter-arrow {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border: 1px solid #d2c2b277;
+  border-radius: 50%;
+  font-size: 23px;
+  transition: .35s;
+}
+
+#entrance:hover .enter-arrow {
+  background: #e1d4c5;
+  color: #151416;
+  transform: translateX(4px);
+}
+
+/* ═══════════════════════════════
+   展館導覽
+═══════════════════════════════ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(21,20,22,.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  width: min(1240px, calc(100% - 72px));
+  margin: auto;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.brand-mark {
+  font-family: var(--brush);
+  font-size: 43px;
+  line-height: 1;
+  color: #e0d0bf;
+}
+
+.brand-title {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .15em;
+}
+
+.brand-sub {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.main-nav button {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 10px 0;
+  white-space: nowrap;
+  position: relative;
+}
+
+.main-nav button.active {
+  color: var(--ink);
+}
+
+.main-nav button.active::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold);
+}
+
+.nav-slash {
+  color: #62595b;
+  font-size: 11px;
+}
+
+.language {
+  position: relative;
+}
+
+.language-trigger {
+  color: var(--gold);
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 8px 0;
+}
+
+.language-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 140px;
+  background: #222024;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 35px #0005;
+  padding: 8px;
+}
+
+.language-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.language-menu button:hover {
+  background: #ffffff0a;
+}
+
+.page {
+  display: none;
+  min-height: 65vh;
+}
+
+.page.active {
+  display: block;
+  animation: page-in .4s ease;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-heading {
+  padding-top: 66px;
+  padding-bottom: 36px;
+}
+
+/* ═══════════════════════════════
+   首頁
+═══════════════════════════════ */
+
+.home-hero {
+  min-height: 530px;
+  height: min(72vh, 730px);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 30%,
+      #513033, transparent 60%),
+    #171518;
+}
+
+.home-media,
+.home-media video,
+.home-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      #141315e8,
+      #14131566 55%,
+      #14131511),
+    linear-gradient(0deg,
+      #151416,
+      transparent 40%);
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 65px;
+}
+
+.home-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(46px, 7vw, 92px);
+  line-height: 1.45;
+  letter-spacing: .12em;
+  font-weight: 600;
+  margin: 20px 0;
+}
+
+.home-hero p {
+  font-size: 14px;
+  color: #bdb0ab;
+  letter-spacing: .1em;
+}
+
+.home-hero .text-button {
+  align-self: flex-start;
+  margin-top: 28px;
+}
+
+.home-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 35px 0;
+  border-block: 1px solid var(--line);
+}
+
+.home-number {
+  padding: 12px 24px;
+  border-right: 1px solid var(--line);
+}
+
+.home-number:first-child {
+  padding-left: 0;
+}
+
+.home-number:last-child {
+  border-right: 0;
+}
+
+.home-number strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 61px);
+  color: #d6c3b0;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.home-number span {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .13em;
+}
+
+.home-overview {
+  padding: 65px 0;
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.home-overview p {
+  color: #bfb7b8;
+  font-size: 14px;
+  line-height: 2.3;
+}
+
+.home-directory {
+  border-top: 1px solid var(--line);
+  margin-bottom: 70px;
+}
+
+.directory-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 50px 1fr 1.3fr 30px;
+  gap: 20px;
+  align-items: center;
+  padding: 25px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.directory-row:hover {
+  background: #ffffff04;
+}
+
+.directory-row .index {
+  font-family: var(--serif);
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.directory-row h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: .13em;
+}
+
+.directory-row p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.directory-arrow {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+/* ═══════════════════════════════
+   共用閱讀選單
+═══════════════════════════════ */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  padding: 13px 0;
+  color: var(--muted);
+  font-size: 13px;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabs button.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.reading-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0,1fr);
+  gap: 42px;
+  padding: 34px 0 65px;
+  align-items: start;
+}
+
+.reading-sidebar {
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  padding-right: 20px;
+}
+
+.reading-sidebar button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 14px 10px;
+  color: var(--muted);
+  border-left: 2px solid transparent;
+  font-size: 13px;
+}
+
+.reading-sidebar button.active {
+  color: var(--gold);
+  border-left-color: var(--gold);
+  background: #ffffff05;
+}
+
+.reading-sidebar small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.reading-content {
+  min-width: 0;
+}
+
+.reading-content h2 {
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: .13em;
+  margin: 12px 0 20px;
+}
+
+.reading-content p {
+  font-size: 14px;
+  color: #c2babb;
+  line-height: 2.2;
+}
+
+.chapter-list button {
+  width: 100%;
+  text-align: left;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.chapter-list button:hover {
+  color: var(--gold);
+}
+
+.archive-note {
+  border-left: 1px solid var(--gold);
+  padding: 16px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 25px 0;
+  background: #ffffff03;
+}
+
+/* ═══════════════════════════════
+   歷史人物小傳
+═══════════════════════════════ */
+
+.people-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+}
+
+.filters button {
+  padding: 7px 0;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+}
+
+.filters button.active {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.search-input {
+  min-width: 0;
+  width: 220px;
+  padding: 9px 12px;
+  background: #ffffff04;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12px;
+  border-radius: 0;
+}
+
+.person-index {
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%,
+      #343033, #211f22);
+  border: 1px solid var(--line);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.portrait-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #7c7174;
+}
+
+.portrait-placeholder span {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 400;
+}
+
+.portrait-placeholder small {
+  font-size: 10px;
+  letter-spacing: .15em;
+  margin-top: 12px;
+}
+
+.person-heading {
+  display: grid;
+  grid-template-columns: 145px minmax(0,1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.person-heading h2 {
+  font-size: 32px;
+  margin: 5px 0 12px;
+}
+
+.portrait-caption {
+  font-size: 10px;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.facts {
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 12px;
+}
+
+.fact dt {
+  color: var(--muted);
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.bio-section {
+  margin-top: 27px;
+}
+
+.bio-section h3 {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 400;
+  letter-spacing: .16em;
+  margin-bottom: 10px;
+}
+
+.related-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.related-links button {
+  border-bottom: 1px solid var(--line);
+  color: var(--gold);
+  font-size: 12px;
+  padding: 7px 0;
+}
+
+/* ═══════════════════════════════
+   王朝紀年
+═══════════════════════════════ */
+
+.timeline-wrap {
+  padding-bottom: 50px;
+}
+
+.era-bar {
+  display: grid;
+  grid-template-columns: 12fr 22fr 30fr;
+  margin: 20px 0 0;
+  gap: 3px;
+}
+
+.era-button {
+  min-width: 0;
+  padding: 17px 8px;
+  text-align: left;
+  background: #ffffff06;
+  border-top: 2px solid #5c5152;
+  transition: .25s;
+}
+
+.era-button.active {
+  background: linear-gradient(
+    180deg, #a18a7024, transparent);
+  border-top-color: var(--gold);
+}
+
+.era-button strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: .14em;
+}
+
+.era-button small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.era-overview {
+  padding: 27px 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.emperor-layout {
+  display: grid;
+  grid-template-columns: 132px minmax(0,1fr);
+  gap: 26px;
+  max-width: 780px;
+}
+
+.emperor-info h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: .13em;
+  margin: 5px 0 13px;
+}
+
+.emperor-info .facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+}
+
+.emperor-description {
+  font-size: 13px;
+  color: #c2babb;
+  line-height: 2;
+  margin-top: 12px;
+}
+
+.timeline-range {
+  width: 100%;
+  accent-color: var(--gold);
+  margin: 30px 0 8px;
+  cursor: pointer;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.year-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 5px;
+  padding: 20px 0 14px;
+  scrollbar-width: thin;
+}
+
+.year-button {
+  flex: 0 0 52px;
+  height: 57px;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.year-button.active {
+  color: var(--ink);
+  border-bottom: 2px solid var(--gold);
+  background: #c1a68a0b;
+}
+
+.year-button.recorded::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  bottom: 8px;
+  left: calc(50% - 2px);
+}
+
+.year-reading {
+  display: grid;
+  grid-template-columns: 150px minmax(0,1fr);
+  gap: 30px;
+  padding: 35px 0;
+  min-height: 240px;
+}
+
+.year-number {
+  font-family: var(--serif);
+  font-size: 100px;
+  font-weight: 400;
+  line-height: 1;
+  color: #d2bba3;
+}
+
+.year-number-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 15px;
+  letter-spacing: .15em;
+}
+
+.event-category {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: .16em;
+}
+
+.event-title {
+  font-family: var(--serif);
+  font-size: clamp(24px,3vw,33px);
+  font-weight: 500;
+  letter-spacing: .1em;
+  margin: 8px 0 18px;
+}
+
+.event-text {
+  font-size: 14px;
+  color: #c6bdbd;
+  line-height: 2.15;
+}
+
+.year-controls {
+  display: flex;
+  justify-content: space-between;
+  border-block: 1px solid var(--line);
+}
+
+.year-controls button {
+  padding: 15px 0;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.year-controls button:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+/* ═══════════════════════════════
+   時代回望
+═══════════════════════════════ */
+
+.era-review {
+  margin: 20px 0 35px;
+  border-block: 1px solid var(--line);
+  background: linear-gradient(
+    110deg, #b8a08a09, transparent);
+}
+
+.era-review summary {
+  padding: 19px 0;
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: .1em;
+}
+
+.review-inner {
+  padding: 15px 0 30px;
+}
+
+.review-inner h3 {
+  font-family: var(--serif);
+  font-size: 29px;
+  letter-spacing: .12em;
+  font-weight: 500;
+}
+
+.review-row {
+  display: grid;
+  grid-template-columns: 34px 85px 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.review-row span:first-child {
+  color: var(--gold);
+  font-family: var(--serif);
+}
+
+.review-row p {
+  color: #c2babb;
+}
+
+.review-end {
+  margin-top: 25px;
+  color: #c2babb;
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+/* ═══════════════════════════════
+   山河輿圖
+═══════════════════════════════ */
+
+.atlas-section {
+  padding: 55px 0 70px;
+  border-top: 1px solid var(--line);
+}
+
+.atlas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.atlas-toolbar span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.map-controls button {
+  font-size: 11px;
+  color: var(--gold);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.atlas-map {
+  position: relative;
+  isolation: isolate;
+  background: #25373a;
+  overflow: hidden;
+  border: 1px solid #a5a79833;
+}
+
+.atlas-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-region {
+  cursor: pointer;
+  stroke: #c7c1a5;
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  transition: opacity .25s, filter .25s;
+}
+
+.map-region:hover,
+.map-region.selected {
+  filter: brightness(1.25);
+  stroke: #f1d8ac;
+  stroke-width: 2;
+}
+
+.map-region.dimmed {
+  opacity: .52;
+}
+
+.map-label {
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 5px;
+  fill: #e2ddc9;
+  paint-order: stroke;
+  stroke: #333c35;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.geo-label {
+  fill: #d2cbb7;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  paint-order: stroke;
+  stroke: #35413c;
+  stroke-width: 3px;
+}
+
+.water-label {
+  fill: #b6d0d2;
+  font-size: 14px;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+.city-point {
+  cursor: pointer;
+}
+
+.city-point circle {
+  fill: #e2c89c;
+  stroke: #34342c;
+  stroke-width: 2;
+}
+
+.city-point text {
+  fill: #f2dfbd;
+  font-size: 14px;
+  paint-order: stroke;
+  stroke: #353a31;
+  stroke-width: 4px;
+}
+
+.map-tooltip {
+  position: absolute;
+  z-index: 5;
+  right: 3%;
+  bottom: 4%;
+  width: min(310px, 45%);
+  max-height: 86%;
+  overflow-y: auto;
+  padding: 19px;
+  background: rgba(18,24,24,.91);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid #c1a68a;
+  box-shadow: 0 12px 35px #0004;
+  animation: page-in .25s ease;
+}
+
+.map-tooltip.left {
+  left: 3%;
+  right: auto;
+}
+
+.map-tooltip.top {
+  top: 4%;
+  bottom: auto;
+}
+
+.tooltip-close {
+  float: right;
+  color: #c8c2b5;
+  font-size: 21px;
+  line-height: 1;
+  padding: 0 0 8px 10px;
+}
+
+.tooltip-type {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: .16em;
+}
+
+.map-tooltip h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 25px;
+  margin: 8px 0 10px;
+  letter-spacing: .13em;
+}
+
+.map-tooltip p {
+  font-size: 12px;
+  line-height: 1.95;
+  color: #d0cdc3;
+}
+
+.tooltip-extra {
+  border-top: 1px solid #ffffff18;
+  margin-top: 13px;
+  padding-top: 10px;
+  font-size: 10px;
+  color: #bcae97;
+}
+
+.map-caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.geo-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.geo-index button {
+  color: #bfb8b3;
+  font-size: 12px;
+  padding: 3px 0;
+}
+
+.geo-index button:hover {
+  color: var(--gold);
+}
+
+.city-reading {
+  margin-top: 40px;
+}
+
+.city-tabs {
+  display: flex;
+  gap: 25px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 15px;
+}
+
+.city-tabs button {
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.city-tabs button.active {
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+.city-description {
+  padding: 25px 0;
+  max-width: 760px;
+}
+
+.city-description h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: .13em;
+  margin: 8px 0 12px;
+}
+
+.city-description p {
+  color: #c0b7b7;
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+/* ═══════════════════════════════
+   角色典藏及特別展覽
+═══════════════════════════════ */
+
+.character-feature {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 55px;
+  align-items: center;
+  padding: 10px 0 50px;
+}
+
+.character-art {
+  min-height: 420px;
+  aspect-ratio: 3/4;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+}
+
+.character-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,#15141699,transparent 40%);
+}
+
+.character-copy h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px,5vw,57px);
+  letter-spacing: .15em;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.character-copy p {
+  font-size: 14px;
+  line-height: 2.2;
+  color: #bfb5b5;
+  margin: 15px 0;
+}
+
+.future-note {
+  padding: 30px 0 60px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+.exhibit-hero {
+  position: relative;
+  min-height: 540px;
+  background-color: #111013;
+  background-position: 80% center;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  display: flex;
+  align-items: center;
+}
+
+.exhibit-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,#111013 8%,#111013c9 30%,
+    transparent 85%);
+}
+
+.exhibit-heading {
+  position: relative;
+  z-index: 1;
+  padding-block: 70px;
+}
+
+.exhibit-heading h1 {
+  font-family: var(--brush);
+  font-size: clamp(85px,13vw,160px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+.exhibit-heading h2 {
+  font-family: var(--serif);
+  font-size: 25px;
+  letter-spacing: .22em;
+  font-weight: 500;
+}
+
+.exhibit-heading p {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.exhibit-body {
+  padding: 55px 0 70px;
+}
+
+.exhibit-chapters {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.exhibit-chapters details {
+  border-bottom: 1px solid var(--line);
+}
+
+.exhibit-chapters summary {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.exhibit-chapters summary::-webkit-details-marker {
+  display: none;
+}
+
+.exhibit-chapters summary span:first-child {
+  color: var(--gold);
+  font-family: var(--serif);
+}
+
+.exhibit-chapters summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--gold);
+}
+
+.exhibit-chapters details[open] summary::after {
+  content: "−";
+}
+
+.exhibit-chapters p {
+  font-size: 14px;
+  line-height: 2.2;
+  color: #bfb6b6;
+  padding: 0 0 25px 44px;
+  max-width: 800px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.gallery img {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+/* ═══════════════════════════════
+   頁尾及導覽說明
+═══════════════════════════════ */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 50px 0 35px;
+  text-align: center;
+  background: #111013;
+}
+
+.footer-mark {
+  font-family: var(--brush);
+  font-size: 43px;
+  color: #b6a28e;
+  line-height: 1;
+  margin-bottom: 22px;
+}
+
+.footer-note {
+  color: #a9a0a0;
+  font-size: 12px;
+  line-height: 2.2;
+  letter-spacing: .06em;
+}
+
+.footer-fiction {
+  margin-top: 22px;
+  font-size: 11px;
+  color: #776f73;
+}
+
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.footer-actions button {
+  color: var(--gold);
+  font-size: 11px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+dialog {
+  color: var(--ink);
+  background: #1d1b1e;
+  border: 1px solid #c1a68a44;
+  padding: 0;
+  width: min(620px, calc(100% - 32px));
+  max-height: 88svh;
+  overflow-y: auto;
+  box-shadow: 0 25px 90px #0008;
+}
+
+dialog::backdrop {
+  background: #09080bc9;
+  backdrop-filter: blur(7px);
+}
+
+.dialog-inner {
+  padding: 32px;
+}
+
+.dialog-close {
+  float: right;
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.guide-section {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 15px;
+  padding: 23px 0;
+  border-top: 1px solid var(--line);
+}
+
+.guide-number {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 25px;
+}
+
+.guide-section h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  letter-spacing: .12em;
+}
+
+.guide-section p {
+  font-size: 13px;
+  color: #bfb6b6;
+  line-height: 2.1;
+}
+
+.language-message {
+  text-align: center;
+  padding: 40px 15px;
+}
+
+.language-message h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.language-message p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ═══════════════════════════════
+   響應式版面
+═══════════════════════════════ */
+
+@media (min-width: 1500px) {
+  .poster-content {
+    left: max(9%, calc((100vw - 1250px)/2));
+  }
+}
+
+@media (max-width: 900px) {
+  .shell,
+  .header-inner {
+    width: calc(100% - 44px);
+  }
+
+  .header-inner {
+    gap: 15px;
+  }
+
+  .header-right {
+    gap: 16px;
+  }
+
+  .main-nav {
+    gap: 11px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .home-overview {
+    gap: 30px;
+  }
+
+  .reading-layout {
+    grid-template-columns: 145px minmax(0,1fr);
+    gap: 24px;
+  }
+
+  .character-feature {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .shell,
+  .header-inner {
+    width: calc(100% - 36px);
+  }
+
+  .poster-art {
+    background-size: cover;
+    background-position: 58% center;
+  }
+
+  .poster-shade {
+    background:
+      linear-gradient(90deg,
+        #0d0c0e99,transparent 80%),
+      linear-gradient(0deg,
+        #0d0c0e 0%,
+        #0d0c0e99 24%,
+        transparent 58%),
+      linear-gradient(180deg,
+        #0d0c0e88,transparent 20%);
+  }
+
+  .poster-top {
+    top: 4%;
+    font-size: 10px;
+  }
+
+  .poster-content {
+    top: auto;
+    bottom: 18%;
+    left: 7%;
+    width: 86%;
+    transform: none;
+  }
+
+  .poster-title {
+    font-size: clamp(83px,23vw,130px);
+    margin: 13px 0;
+  }
+
+  .poster-name {
+    font-size: 25px;
+  }
+
+  .poster-subtitle {
+    font-size: 11px;
+    margin-top: 15px;
+  }
+
+  .poster-bottom {
+    bottom: 5%;
+  }
+
+  .poster-index {
+    font-size: 28px;
+  }
+
+  .enter-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 12px;
+    padding-bottom: 6px;
+    min-height: auto;
+  }
+
+  .brand-mark {
+    font-size: 35px;
+  }
+
+  .header-right {
+    display: contents;
+  }
+
+  .language {
+    margin-left: auto;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .main-nav button {
+    font-size: 12px;
+  }
+
+  .page-heading {
+    padding-top: 38px;
+    padding-bottom: 25px;
+  }
+
+  .home-hero {
+    min-height: 470px;
+    height: 65svh;
+  }
+
+  .home-hero h1 {
+    font-size: 46px;
+  }
+
+  .home-numbers {
+    padding: 22px 0;
+  }
+
+  .home-number {
+    padding: 10px 14px;
+  }
+
+  .home-number span {
+    font-size: 10px;
+  }
+
+  .home-overview {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 40px 0;
+  }
+
+  .directory-row {
+    grid-template-columns: 30px 1fr 22px;
+    gap: 8px 12px;
+    padding: 20px 0;
+  }
+
+  .directory-row h3 {
+    font-size: 18px;
+  }
+
+  .directory-row p {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .directory-arrow {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+
+  .tabs {
+    gap: 19px;
+  }
+
+  .tabs button {
+    font-size: 12px;
+  }
+
+  .reading-layout {
+    grid-template-columns: 100px minmax(0,1fr);
+    gap: 15px;
+    padding-top: 25px;
+  }
+
+  .reading-sidebar {
+    padding-right: 8px;
+  }
+
+  .reading-sidebar button {
+    padding: 12px 7px;
+    font-size: 12px;
+  }
+
+  .reading-sidebar small {
+    font-size: 9px;
+  }
+
+  .reading-content h2 {
+    font-size: 23px;
+  }
+
+  .reading-content p {
+    font-size: 13px;
+  }
+
+  .person-heading {
+    grid-template-columns: 78px minmax(0,1fr);
+    gap: 12px;
+  }
+
+  .person-heading h2 {
+    font-size: 23px;
+  }
+
+  .person-heading .fact {
+    display: block;
+    font-size: 11px;
+  }
+
+  .person-heading .fact dt,
+  .person-heading .fact dd {
+    display: inline;
+  }
+
+  .person-heading .fact dt::after {
+    content: "　";
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .person-index {
+    max-height: 500px;
+  }
+
+  .emperor-layout {
+    grid-template-columns: 100px minmax(0,1fr);
+    gap: 18px;
+  }
+
+  .emperor-info h2 {
+    font-size: 25px;
+  }
+
+  .emperor-info .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .emperor-description {
+    font-size: 12px;
+  }
+
+  .era-button strong {
+    font-size: 18px;
+  }
+
+  .era-button small {
+    font-size: 9px;
+  }
+
+  .year-reading {
+    grid-template-columns: 64px minmax(0,1fr);
+    gap: 18px;
+    padding: 25px 0;
+  }
+
+  .year-number {
+    font-size: 54px;
+  }
+
+  .year-number-label {
+    font-size: 10px;
+  }
+
+  .event-title {
+    font-size: 23px;
+  }
+
+  .event-text {
+    font-size: 13px;
+  }
+
+  .review-row {
+    grid-template-columns: 25px 1fr;
+    gap: 5px 12px;
+  }
+
+  .review-row p {
+    grid-column: 2;
+  }
+
+  .atlas-map svg {
+    min-height: 350px;
+  }
+
+  .map-tooltip {
+    width: 63%;
+    padding: 13px;
+    max-height: 80%;
+  }
+
+  .map-tooltip h3 {
+    font-size: 20px;
+    margin: 5px 0;
+  }
+
+  .map-tooltip p {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .map-label {
+    font-size: 25px;
+  }
+
+  .geo-label {
+    font-size: 18px;
+  }
+
+  .character-feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .character-art {
+    min-height: 0;
+    aspect-ratio: 4/5;
+  }
+
+  .exhibit-hero {
+    min-height: 480px;
+    background-position: 65% center;
+  }
+
+  .exhibit-hero::before {
+    background: linear-gradient(
+      90deg,#111013d9,transparent 100%);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .dialog-inner {
+    padding: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- ═════════════════════════════
+     入館海報
+═════════════════════════════ -->
+
+<div id="entrance"
+     role="button"
+     tabindex="0"
+     aria-label="進入岐朝典藏展館">
+
+  <div class="poster-art" id="posterArt"></div>
+  <div class="poster-shade"></div>
+
+  <div class="poster-top">
+    <span>岐朝・歷史典藏</span>
+    <span>第一回特別展覽</span>
+  </div>
+
+  <div class="poster-content">
+    <div class="poster-label">末代皇帝</div>
+
+    <h1 class="poster-title">熙曜</h1>
+
+    <div class="poster-name">
+      殷照闕
+      <span class="imperial-seal">殷</span>
+    </div>
+
+    <p class="poster-subtitle">
+      繁華之極，王朝之末。
+    </p>
+  </div>
+
+  <div class="poster-bottom">
+    <div class="poster-index">
+      01
+      <small>特別展覽</small>
+    </div>
+
+    <div class="enter-button">
+      <span>進入展館</span>
+      <span class="enter-arrow">→</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════════════════
+     展館主體
+═════════════════════════════ -->
+
+<div id="museum" inert>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <button class="brand" onclick="showPage('home')">
+      <span class="brand-mark">岐</span>
+      <span>
+        <span class="brand-title">歷史典藏展館</span>
+        <span class="brand-sub">山河六十四載</span>
+      </span>
+    </button>
+
+    <div class="header-right">
+
+      <nav class="main-nav" aria-label="展館導覽">
+        <button data-page="home" class="active"
+                onclick="showPage('home')">首頁</button>
+        <span class="nav-slash">/</span>
+
+        <button data-page="archive"
+                onclick="showPage('archive')">史籍</button>
+        <span class="nav-slash">/</span>
+
+        <button data-page="characters"
+                onclick="showPage('characters')">人物</button>
+        <span class="nav-slash">/</span>
+
+        <button data-page="timeline"
+                onclick="showPage('timeline')">紀年</button>
+        <span class="nav-slash">/</span>
+
+        <button data-page="exhibition"
+                onclick="showPage('exhibition')">特展</button>
+      </nav>
+
+      <div class="language">
+        <button class="language-trigger"
+                id="languageTrigger"
+                aria-expanded="false"
+                onclick="toggleLanguage()">
+          中文 ▾
+        </button>
+
+        <div class="language-menu"
+             id="languageMenu" hidden>
+          <button onclick="chooseLanguage('zh')">繁體中文</button>
+          <button onclick="chooseLanguage('en')">English</button>
+          <button onclick="chooseLanguage('ko')">한국어</button>
+          <button onclick="chooseLanguage('ja')">日本語</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═════════════════════════════
+     首頁
+═════════════════════════════ -->
+
+<section id="page-home" class="page active">
+
+  <div class="home-hero">
+    <div class="home-media" id="homeMedia"></div>
+    <div class="home-veil"></div>
+
+    <div class="home-hero-content shell">
+      <span class="eyebrow">王朝典藏・常設展覽</span>
+
+      <h1>山河<br>六十四載</h1>
+
+      <p>三帝相承，一朝興亡。</p>
+
+      <button class="text-button"
+              onclick="showPage('timeline')">
+        閱覽王朝紀年　→
+      </button>
+    </div>
+  </div>
+
+  <div class="shell">
+
+    <div class="home-numbers">
+      <div class="home-number">
+        <strong>64</strong>
+        <span>王朝國祚</span>
+      </div>
+      <div class="home-number">
+        <strong>03</strong>
+        <span>歷代帝王</span>
+      </div>
+      <div class="home-number">
+        <strong>06</strong>
+        <span>全盛六州</span>
+      </div>
+    </div>
+
+    <div class="home-overview">
+      <div>
+        <span class="eyebrow">關於岐朝</span>
+        <h2 class="section-title">一朝之史</h2>
+      </div>
+
+      <div>
+        <p>
+          岐朝，殷氏所建之王朝。歷三帝三世，
+          父子相承，國祚六十四年。
+          自西北岐地起勢，以雁回為開國之都，
+          至和序年間遷都溯央，國勢漸盛。
+        </p>
+
+        <p style="margin-top:16px">
+          安元立國，和序承業，熙曜終世。
+          六十四年間，制度、疆域、商貿與文化
+          不斷變遷，亦留下盛世之下未曾消弭的矛盾。
+          至熙曜三十年，溯央失守，岐朝遂亡。
+        </p>
+      </div>
+    </div>
+
+    <div class="home-directory">
+
+      <button class="directory-row"
+              onclick="showPage('archive')">
+        <span class="index">01</span>
+        <h3>史籍閱讀室</h3>
+        <p>傳世文獻、王朝紀事與歷代人物小傳。</p>
+        <span class="directory-arrow">↗</span>
+      </button>
+
+      <button class="directory-row"
+              onclick="showPage('timeline')">
+        <span class="index">02</span>
+        <h3>王朝紀年</h3>
+        <p>循六十四年歲月，閱覽三代帝王與歷史沿革。</p>
+        <span class="directory-arrow">↗</span>
+      </button>
+
+      <button class="directory-row"
+              onclick="openAtlas()">
+        <span class="index">03</span>
+        <h3>山河輿圖</h3>
+        <p>六州山川、城邑、疆域與都城變遷。</p>
+        <span class="directory-arrow">↗</span>
+      </button>
+
+      <button class="directory-row"
+              onclick="showPage('exhibition')">
+        <span class="index">04</span>
+        <h3>第一回特展</h3>
+        <p>熙曜・岐朝末代皇帝殷照闕。</p>
+        <span class="directory-arrow">↗</span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     史籍閱讀室
+═════════════════════════════ -->
+
+<section id="page-archive" class="page">
+  <div class="shell">
+
+    <div class="page-heading">
+      <span class="eyebrow">文獻典藏</span>
+      <h1 class="section-title">史籍閱讀室</h1>
+      <p class="section-intro">
+        於傳世文獻與歷史紀事之間，
+        尋閱岐朝留下的文字與人物。
+      </p>
+    </div>
+
+    <div class="tabs" id="archiveTabs">
+      <button class="active"
+              data-mode="book"
+              onclick="archiveMode('book')">岐書</button>
+
+      <button data-mode="guide"
+              onclick="archiveMode('guide')">展館導讀</button>
+
+      <button data-mode="people"
+              onclick="archiveMode('people')">人物小傳</button>
+    </div>
+
+    <!-- 正式史籍 -->
+
+    <div id="archive-book">
+      <div class="reading-layout">
+
+        <aside class="reading-sidebar" id="volumeIndex">
+          <button class="active"
+                  onclick="selectVolume('本紀',this)">本紀</button>
+          <button onclick="selectVolume('世家',this)">世家</button>
+          <button onclick="selectVolume('列傳',this)">列傳</button>
+          <button onclick="selectVolume('表',this)">表</button>
+          <button onclick="selectVolume('志',this)">志</button>
+        </aside>
+
+        <article class="reading-content" id="bookContent"></article>
+
+      </div>
+    </div>
+
+    <!-- 現代展館導讀 -->
+
+    <div id="archive-guide" hidden>
+      <div class="reading-layout">
+
+        <aside class="reading-sidebar" id="guideIndex">
+          <button class="active"
+                  onclick="selectGuide('overview',this)">王朝概覽</button>
+
+          <button onclick="selectGuide('anyu',this)">安元編年</button>
+
+          <button onclick="selectGuide('hexu',this)">和序編年</button>
+
+          <button onclick="selectGuide('xiyao',this)">熙曜編年</button>
+
+          <button onclick="selectGuide('geography',this)">地理沿革</button>
+        </aside>
+
+        <article class="reading-content" id="guideContent"></article>
+
+      </div>
+    </div>
+
+    <!-- 人物小傳 -->
+
+    <div id="archive-people" hidden>
+
+      <div class="people-tools">
+
+        <div class="filters" id="peopleFilters">
+          <button class="active"
+                  onclick="filterPeople('全部',this)">全部</button>
+          <button onclick="filterPeople('安元',this)">安元</button>
+          <button onclick="filterPeople('和序',this)">和序</button>
+          <button onclick="filterPeople('熙曜',this)">熙曜</button>
+        </div>
+
+        <input class="search-input"
+               id="personSearch"
+               placeholder="尋找姓名、歷史身分"
+               aria-label="搜尋歷史人物"
+               oninput="renderPeopleIndex()">
+
+      </div>
+
+      <div class="reading-layout">
+
+        <aside class="reading-sidebar person-index"
+               id="personIndex"></aside>
+
+        <article class="reading-content"
+                 id="personContent"></article>
+
+      </div>
+
+      <div class="archive-note">
+        人物小傳為展館依現有歷史資料整理之導讀，
+        並非《岐書》列傳原文。
+        人物生卒、官職及相關事蹟將隨典藏資料陸續增補。
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     角色典藏
+═════════════════════════════ -->
+
+<section id="page-characters" class="page">
+  <div class="shell">
+
+    <div class="page-heading">
+      <span class="eyebrow">人物典藏</span>
+      <h1 class="section-title">歷史中的人</h1>
+      <p class="section-intro">
+        他們曾存在於同一片山河，
+        卻各自擁有不同的人生。
+      </p>
+    </div>
+
+    <div class="character-feature">
+
+      <div class="character-art" id="characterArt"></div>
+
+      <div class="character-copy">
+        <span class="eyebrow">典藏人物・01</span>
+        <h2>殷照闕</h2>
+        <span class="muted">熙曜・岐朝末代皇帝</span>
+
+        <p>
+          岐朝第三代帝王，太宗之子。
+          和序二十二年繼位，翌年改元熙曜。
+          其在位三十年間，溯央繁華，
+          文藝與工巧興盛，亦為岐朝歷史中
+          暴政最為深重的時期。
+        </p>
+
+        <button class="text-button"
+                onclick="showPage('exhibition')">
+          前往特別展覽　→
+        </button>
+
+        <br>
+
+        <button class="text-button"
+                onclick="openPerson('殷照闕')">
+          閱覽歷史小傳　→
+        </button>
+
+        <div id="characterPlay"></div>
+      </div>
+
+    </div>
+
+    <div class="future-note">
+      <span class="eyebrow">後續典藏</span>
+      <p style="margin-top:12px">
+        更多人物將隨世界觀與歷史資料陸續收錄。
+        部分人物將以獨立角色作品呈現，
+        亦有部分人物僅存在於本館的歷史典藏之中。
+      </p>
+
+      <button class="text-button"
+              onclick="openPeopleArchive()">
+        閱覽歷代人物索引　→
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     王朝紀年
+═════════════════════════════ -->
+
+<section id="page-timeline" class="page">
+  <div class="shell">
+
+    <div class="page-heading">
+      <span class="eyebrow">王朝編年</span>
+      <h1 class="section-title">六十四年紀事</h1>
+      <p class="section-intro">
+        殷氏三帝，各用一個年號。
+        選擇年號或移動紀年軸，
+        閱覽各個時期的歷史。
+      </p>
+    </div>
+
+    <div class="timeline-wrap">
+
+      <div class="era-bar" id="eraBar">
+
+        <button class="era-button active"
+                data-era="0"
+                onclick="selectEra(0)">
+          <strong>安元</strong>
+          <small>岐朝 01—12 年</small>
+        </button>
+
+        <button class="era-button"
+                data-era="1"
+                onclick="selectEra(1)">
+          <strong>和序</strong>
+          <small>岐朝 13—34 年</small>
+        </button>
+
+        <button class="era-button"
+                data-era="2"
+                onclick="selectEra(2)">
+          <strong>熙曜</strong>
+          <small>岐朝 35—64 年</small>
+        </button>
+
+      </div>
+
+      <!-- 帝王小傳 -->
+
+      <div class="era-overview" id="emperorOverview"></div>
+
+      <!-- 六十四年滑動時間軸 -->
+
+      <input type="range"
+             min="1" max="64" value="1"
+             class="timeline-range"
+             id="timelineRange"
+             aria-label="王朝紀年"
+             oninput="setYear(Number(this.value))">
+
+      <div class="range-labels">
+        <span>立國</span>
+        <span>安元十二年</span>
+        <span>和序二十二年</span>
+        <span>岐亡</span>
+      </div>
+
+      <div class="year-strip" id="yearStrip"></div>
+
+      <div class="year-reading">
+
+        <div>
+          <div class="year-number" id="yearNumber">01</div>
+          <div class="year-number-label" id="yearLabel"></div>
+        </div>
+
+        <article>
+          <span class="event-category" id="eventCategory"></span>
+          <h2 class="event-title" id="eventTitle"></h2>
+          <p class="event-text" id="eventText"></p>
+          <div class="related-links"
+               id="eventPeople"
+               style="margin-top:15px"></div>
+        </article>
+
+      </div>
+
+      <div id="eraReview"></div>
+
+      <div class="year-controls">
+        <button id="prevYear" onclick="moveYear(-1)">
+          ← 前一年
+        </button>
+        <button id="nextYear" onclick="moveYear(1)">
+          後一年 →
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ═════════════════════════
+         山河輿圖
+    ═════════════════════════ -->
+
+    <section class="atlas-section" id="atlas">
+
+      <span class="eyebrow">地理典藏</span>
+      <h2 class="section-title">山河輿圖</h2>
+
+      <p class="section-intro">
+        西北岐嶺，北有泱水，南有溯水，
+        東臨大海，南接蒼虞群山。
+        點擊圖中州域、山川及城邑，
+        即可於輿圖上閱覽地理資料。
+      </p>
+
+      <div class="atlas-toolbar">
+        <span id="mapEraLabel"></span>
+
+        <div class="map-controls">
+          <button id="routeToggle"
+                  onclick="toggleRoute()">顯示遷都路線</button>
+
+          <button onclick="goMigration()">遷都紀事 ↗</button>
+
+          <button onclick="closeMapInfo()">還原輿圖</button>
+        </div>
+      </div>
+
+      <div class="atlas-map" id="atlasMap">
+
+        <svg viewBox="0 0 820 560"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-label="岐朝山河示意輿圖">
+
+          <defs>
+
+            <pattern id="paperGrain"
+                     width="8" height="8"
+                     patternUnits="userSpaceOnUse">
+              <path d="M0 8L8 0"
+                    stroke="#e5d8ad"
+                    stroke-opacity=".045"/>
+            </pattern>
+
+            <pattern id="seaPattern"
+                     width="45" height="24"
+                     patternUnits="userSpaceOnUse">
+              <path d="M0 12 Q11 4 22 12 T45 12"
+                    fill="none"
+                    stroke="#c0d3ce"
+                    stroke-opacity=".08"/>
+            </pattern>
+
+            <linearGradient id="landGradient"
+                            x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#555c4b"/>
+              <stop offset="1" stop-color="#3d4b43"/>
+            </linearGradient>
+
+            <marker id="routeArrow"
+                    markerWidth="8"
+                    markerHeight="8"
+                    refX="6" refY="3"
+                    orient="auto">
+              <path d="M0 0L6 3L0 6Z" fill="#e5c69a"/>
+            </marker>
+
+            <g id="mountain">
+              <path d="M-19 13 L0 -20 L19 13
+                       M-10 -3 L0 -20 L7 -5
+                       M-4 -13 L0 -20 L4 -11"
+                    fill="none"
+                    stroke="#b1b49a"
+                    stroke-width="1.2"
+                    stroke-linecap="round"/>
+            </g>
+
+            <g id="smallMountain">
+              <path d="M-12 8L0 -13L12 8"
+                    fill="none"
+                    stroke="#a7ae92"
+                    stroke-width="1"/>
+            </g>
+
+          </defs>
+
+          <!-- 海域 -->
+
+          <rect width="820" height="560" fill="#263b40"/>
+          <rect width="820" height="560" fill="url(#seaPattern)"/>
+
+          <!-- 大陸輪廓 -->
+
+          <path d="
+            M0 0 H680
+            L670 35 L694 68 L682 100
+            L718 132 L700 168 L733 195
+            L714 226 L749 258 L729 295
+            L744 328 L710 356 L723 392
+            L681 426 L695 459 L654 486
+            L670 521 L630 560 H0 Z"
+            fill="url(#landGradient)"
+            stroke="#a0aa95"
+            stroke-width="1.4"/>
+
+          <!-- 地形紋理 -->
+
+          <g fill="none" stroke="#b8bea0"
+             stroke-width=".7" opacity=".14">
+
+            <path d="M0 70 Q90 10 200 65 T430 50 T680 65"/>
+            <path d="M0 90 Q100 30 205 85 T440 70 T690 85"/>
+            <path d="M0 110 Q105 50 210 105 T445 90 T690 105"/>
+            <path d="M0 450 Q160 390 310 455 T690 440"/>
+            <path d="M0 470 Q150 415 320 480 T680 465"/>
+            <path d="M0 490 Q160 440 330 500 T670 490"/>
+            <path d="M40 190 Q80 140 115 185 T190 190"/>
+            <path d="M25 205 Q80 160 120 205 T205 205"/>
+
+          </g>
+
+          <!-- 六州示意區域 -->
+
+          <g id="mapRegions">
+
+            <path class="map-region"
+                  data-geo="岐州"
+                  fill="#827b64"
+                  d="M65 90 L218 62 L280 156
+                     L192 220 L74 185 Z"/>
+
+            <path class="map-region"
+                  data-geo="中州"
+                  fill="#667d69"
+                  d="M218 62 L490 65 L535 176
+                     L390 225 L280 156 Z"/>
+
+            <path class="map-region"
+                  data-geo="西州"
+                  fill="#81725f"
+                  d="M74 185 L192 220 L280 156
+                     L310 319 L192 383 L48 300 Z"/>
+
+            <path class="map-region"
+                  data-geo="溯州"
+                  fill="#8b7a62"
+                  d="M280 156 L390 225 L535 176
+                     L566 337 L430 402 L310 319 Z"/>
+
+            <path class="map-region"
+                  data-geo="東州"
+                  fill="#637d78"
+                  d="M490 65 L682 100 L718 132
+                     L700 168 L733 195 L714 226
+                     L749 258 L729 295 L744 328
+                     L710 356 L566 337 L535 176 Z"/>
+
+            <path class="map-region"
+                  data-geo="南州"
+                  fill="#758267"
+                  d="M192 383 L310 319 L430 402
+                     L566 337 L710 356 L681 426
+                     L575 475 L310 462 Z"/>
+
+          </g>
+
+          <rect width="820" height="560"
+                fill="url(#paperGrain)"
+                pointer-events="none"/>
+
+          <!-- 山脈 -->
+
+          <g pointer-events="none">
+            <use href="#mountain" x="90" y="105"/>
+            <use href="#mountain" x="124" y="90"/>
+            <use href="#mountain" x="153" y="116"/>
+            <use href="#mountain" x="115" y="145"/>
+            <use href="#smallMountain" x="70" y="145"/>
+            <use href="#smallMountain" x="165" y="145"/>
+            <use href="#smallMountain" x="105" y="173"/>
+
+            <use href="#mountain" x="200" y="440"/>
+            <use href="#mountain" x="236" y="465"/>
+            <use href="#mountain" x="272" y="443"/>
+            <use href="#mountain" x="315" y="483"/>
+            <use href="#mountain" x="352" y="462"/>
+            <use href="#mountain" x="393" y="490"/>
+            <use href="#mountain" x="433" y="471"/>
+            <use href="#mountain" x="470" y="490"/>
+            <use href="#mountain" x="515" y="461"/>
+            <use href="#mountain" x="551" y="486"/>
+            <use href="#smallMountain" x="592" y="465"/>
+          </g>
+
+          <!-- 河流 -->
+
+          <g fill="none"
+             stroke="#9dbdc1"
+             stroke-linecap="round">
+
+            <path data-geo="泱水"
+                  style="cursor:pointer"
+                  stroke-width="3"
+                  d="M160 100
+                     Q235 88 285 119
+                     T415 133 T545 123
+                     T705 163"/>
+
+            <path stroke-width="1.2"
+                  d="M350 65Q365 100 415 133"/>
+
+            <path data-geo="溯水"
+                  style="cursor:pointer"
+                  stroke-width="3.5"
+                  d="M75 306
+                     Q170 265 235 300
+                     T380 323 T500 320
+                     T730 337"/>
+
+            <path stroke-width="1.3"
+                  d="M305 210Q320 265 380 323"/>
+
+            <path stroke-width="1.3"
+                  d="M440 430Q470 375 500 320"/>
+
+          </g>
+
+          <!-- 州域名稱 -->
+
+          <g text-anchor="middle">
+
+            <text class="map-label"
+                  data-geo="岐州"
+                  x="188" y="165">岐州</text>
+
+            <text class="map-label"
+                  data-geo="中州"
+                  x="405" y="110">中州</text>
+
+            <text class="map-label"
+                  data-geo="西州"
+                  x="173" y="280">西州</text>
+
+            <text class="map-label"
+                  data-geo="溯州"
+                  x="438" y="270">溯州</text>
+
+            <text class="map-label"
+                  data-geo="東州"
+                  x="638" y="237">東州</text>
+
+            <text class="map-label"
+                  data-geo="南州"
+                  x="453" y="421">南州</text>
+
+          </g>
+
+          <!-- 自然地理與周邊地域 -->
+
+          <g>
+
+            <text class="geo-label"
+                  data-geo="岐嶺"
+                  x="54" y="66">岐嶺</text>
+
+            <text class="geo-label"
+                  data-geo="北境草原"
+                  x="320" y="30">北境草原諸部</text>
+
+            <text class="geo-label"
+                  data-geo="西境諸國"
+                  x="22" y="380">西境諸國</text>
+
+            <text class="geo-label"
+                  data-geo="蒼虞山脈"
+                  x="300" y="515">蒼虞山脈</text>
+
+            <text class="geo-label"
+                  data-geo="南疆"
+                  x="370" y="545">南疆諸部</text>
+
+            <text class="geo-label"
+                  data-geo="東海"
+                  x="777" y="290">東</text>
+
+            <text class="geo-label"
+                  data-geo="東海"
+                  x="777" y="318">海</text>
+
+            <text class="water-label"
+                  data-geo="泱水"
+                  x="475" y="150">泱水</text>
+
+            <text class="water-label"
+                  data-geo="溯水"
+                  x="540" y="352">溯水</text>
+
+          </g>
+
+          <!-- 都城變遷示意 -->
+
+          <g id="migrationRoute" style="display:none">
+            <path d="M220 193
+                     Q280 235 330 260
+                     T425 330"
+                  fill="none"
+                  stroke="#ead0a3"
+                  stroke-width="2.4"
+                  stroke-dasharray="7 6"
+                  marker-end="url(#routeArrow)"/>
+
+            <text x="275" y="230"
+                  font-size="12"
+                  fill="#f0d5ac"
+                  transform="rotate(23 275 230)">
+              和序七年
+            </text>
+          </g>
+
+          <!-- 都城標記 -->
+
+          <circle id="capitalRing"
+                  cx="220" cy="193" r="12"
+                  fill="none"
+                  stroke="#f1d5a4"
+                  stroke-width="1.5"
+                  pointer-events="none"/>
+
+          <g class="city-point" data-geo="雁回城">
+            <circle cx="220" cy="193" r="5"/>
+            <text x="233" y="198">雁回</text>
+          </g>
+
+          <g class="city-point" data-geo="溯央城">
+            <circle cx="425" cy="330" r="5"/>
+            <text x="439" y="324">溯央</text>
+          </g>
+
+          <g class="city-point" data-geo="長和城">
+            <circle cx="418" cy="76" r="5"/>
+            <text x="430" y="78">長和</text>
+          </g>
+
+          <!-- 方位標記 -->
+
+          <g transform="translate(770 65)"
+             fill="#d8d3c0">
+            <path d="M0 -20L-6 0L0 -5L6 0Z"/>
+            <path d="M0 -5V23"
+                  stroke="#d8d3c0"
+                  stroke-width="1"/>
+            <text x="0" y="-28"
+                  font-size="12"
+                  text-anchor="middle">北</text>
+          </g>
+
+          <text x="25" y="540"
+                fill="#b5b6a4"
+                font-size="10"
+                letter-spacing="2">
+            岐朝・全盛六州示意
+          </text>
+
+        </svg>
+
+        <!-- 地圖內浮動說明 -->
+
+        <div class="map-tooltip"
+             id="mapTooltip"
+             role="region"
+             aria-label="地理資料"
+             aria-live="polite"
+             hidden>
+
+          <button class="tooltip-close"
+                  aria-label="關閉地理說明"
+                  onclick="closeMapInfo()">×</button>
+
+          <div class="tooltip-type" id="geoType"></div>
+          <h3 id="geoName"></h3>
+          <p id="geoDescription"></p>
+          <div class="tooltip-extra" id="geoExtra"></div>
+
+        </div>
+
+      </div>
+
+      <p class="map-caption">
+        本圖以和序中後期至熙曜前中期的六州格局為基礎。
+        山川、城邑及州域輪廓為示意，並非精確疆界。
+        紀年切換主要呈現都城沿革，
+        不代表各年度實際疆域完全相同。
+      </p>
+
+      <div class="geo-index" id="geoIndex"></div>
+
+      <!-- 城邑完整介紹 -->
+
+      <div class="city-reading">
+        <span class="eyebrow">城邑沿革</span>
+        <h3 class="section-title" style="font-size:27px">
+          三座城市，一朝變遷
+        </h3>
+
+        <div class="city-tabs">
+          <button class="active"
+                  data-city="雁回城"
+                  onclick="selectCity('雁回城')">雁回城</button>
+
+          <button data-city="溯央城"
+                  onclick="selectCity('溯央城')">溯央城</button>
+
+          <button data-city="長和城"
+                  onclick="selectCity('長和城')">長和城</button>
+        </div>
+
+        <article class="city-description"
+                 id="cityDescription"></article>
+      </div>
+
+    </section>
+  </div>
+</section>
+
+<!-- ═════════════════════════════
+     第一回特別展覽
+═════════════════════════════ -->
+
+<section id="page-exhibition" class="page">
+
+  <div class="exhibit-hero" id="exhibitHero">
+    <div class="shell exhibit-heading">
+      <span class="eyebrow">第一回特別展覽・01</span>
+      <h1>熙曜</h1>
+      <h2>末代皇帝・殷照闕</h2>
+      <p>岐朝最後的三十年。</p>
+    </div>
+  </div>
+
+  <div class="shell exhibit-body">
+
+    <span class="eyebrow">展覽序言</span>
+    <h2 class="section-title">繁華與暴政</h2>
+
+    <p class="section-intro">
+      熙曜之世，承和序之盛。
+      溯央宮苑、商市、書畫與工藝繁盛，
+      然而皇權之下，亦有難以計數的苦難。
+      一個王朝最後的三十年，
+      並非只有覆滅之前的衰敗，
+      亦有繁華與殘酷並存的歷史。
+    </p>
+
+    <div class="exhibit-chapters">
+
+      <details>
+        <summary><span>01</span>末代帝王</summary>
+        <p>
+          殷照闕生於安元十二年末，
+          為太宗殷聿璋與晏皇后之子。
+          和序元年冊立為皇太子，
+          和序二十二年繼位，
+          翌年改元熙曜。
+        </p>
+      </details>
+
+      <details>
+        <summary><span>02</span>承繼山河</summary>
+        <p>
+          熙曜初年所承接的岐朝，
+          已具有相對成熟的行政制度、
+          廣泛的水陸商路及充足的國家資源。
+          其國都溯央，為中原重要的政治與文化中心。
+        </p>
+      </details>
+
+      <details>
+        <summary><span>03</span>溯央繁華</summary>
+        <p>
+          熙曜年間，宮廷藝術、音律、書畫、
+          營造與工藝持續發展。
+          都城的繁盛與皇權的苛酷同時存在，
+          不可僅以其中一面概括整個時代。
+        </p>
+      </details>
+
+      <details>
+        <summary><span>04</span>帝王之權</summary>
+        <p>
+          熙曜年間多有任意刑殺、強制徵取及
+          大規模役使之事。
+          相關歷史紀事將隨本館史籍整理逐步收錄。
+        </p>
+      </details>
+
+      <details>
+        <summary><span>05</span>盛世之影</summary>
+        <p>
+          熙曜之世的政治與社會問題，
+          不僅見於宮廷，亦波及地方行政、
+          百姓生計及南疆諸部。
+          其影響部分延續至後世。
+        </p>
+      </details>
+
+      <details>
+        <summary><span>06</span>殷氏之末</summary>
+        <p>
+          熙曜末年，各地與中央朝廷的關係
+          逐漸改變。至熙曜三十年，
+          溯央失守，岐朝中央政權終結。
+          承朝建立，定都長和。
+        </p>
+      </details>
+
+    </div>
+
+    <div class="gallery" id="exhibitGallery"></div>
+
+    <div style="margin-top:35px">
+      <button class="text-button"
+              onclick="selectEra(2);showPage('timeline')">
+        閱覽熙曜紀年　→
+      </button>
+      <br>
+      <button class="text-button"
+              onclick="returnPoster()">
+        返回展覽海報　→
+      </button>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ═════════════════════════════
+     展館頁尾
+═════════════════════════════ -->
+
+<footer class="site-footer">
+  <div class="shell">
+
+    <div class="footer-mark">岐</div>
+
+    <p class="footer-note">
+      本館以傳世史籍及留存文獻為據。<br>
+      史料或有散佚、偏誤及記述不全之處，<br>
+      未載之事不代表從未發生。
+    </p>
+
+    <p class="footer-fiction">
+      本站為架空歷史作品之典藏網站
+    </p>
+
+    <div class="footer-actions">
+      <button onclick="openCreatorGuide()">創作者的話 ↗</button>
+      <button onclick="returnPoster()">返回入館海報</button>
+    </div>
+
+  </div>
+</footer>
+
+</div>
+
+<!-- ═════════════════════════════
+     創作者導覽
+═════════════════════════════ -->
+
+<dialog id="creatorDialog">
+  <div class="dialog-inner">
+
+    <button class="dialog-close"
+            aria-label="關閉"
+            onclick="closeDialog('creatorDialog')">×</button>
+
+    <span class="eyebrow">館外之語</span>
+    <h2 class="section-title" style="font-size:29px">
+      關於這片山河
+    </h2>
+
+    <div class="guide-section">
+      <span class="guide-number">01</span>
+      <div>
+        <h3>關於創作</h3>
+        <p>
+          這是一個仍在逐步建立的架空歷史世界。
+          我並非專業的歷史或國學研究者，
+          只是一個喜歡創作的人。
+          這片山河中的人物、制度與歷史，
+          多源於我的想像，以及過往閱讀與學習所累積的知識。
+        </p>
+      </div>
+    </div>
+
+    <div class="guide-section">
+      <span class="guide-number">02</span>
+      <div>
+        <h3>關於架空與文字</h3>
+        <p>
+          本作所有王朝、人物及歷史皆為架空創作，
+          並非對任何真實朝代的重現。
+          其中的制度、禮俗及文字，
+          可能與實際歷史、文學或國學有所差異。
+          我會持續學習，亦會隨著創作逐步修訂。
+        </p>
+
+        <p style="margin-top:12px">
+          本館若收錄文言篇章，
+          請以館內所附的白話譯文理解其創作原意。
+          我的文言文程度仍有不足，
+          若有不合古文用法之處，敬請見諒。
+        </p>
+      </div>
+    </div>
+
+    <div class="guide-section">
+      <span class="guide-number">03</span>
+      <div>
+        <h3>關於未來的典藏</h3>
+        <p>
+          本館並非一部已經完成的史書。
+          隨著世界觀逐漸擴充，
+          歷史文獻、人物肖像、地理資料及後續角色作品，
+          都將陸續於此更新。
+        </p>
+      </div>
+    </div>
+
+    <div class="guide-section">
+      <span class="guide-number">04</span>
+      <div>
+        <h3>關於你所踏入的世界</h3>
+        <p>
+          我希望這裡不只是一個角色介紹網站，
+          而是一座能夠慢慢閱讀、探索的歷史展館。
+          在遊玩我所創作的古風角色之前或之後，
+          你都可以回到這裡，
+          看看那些人物曾生活過的時代，
+          以及他們身後的山河。
+        </p>
+
+        <p style="margin-top:12px">
+          願這些逐漸累積的文字與圖像，
+          能讓你真正感受到自己曾踏入
+          一個未曾存在於現實、卻有著自身歷史的世界。
+        </p>
+      </div>
+    </div>
+
+    <p class="muted"
+       style="font-size:11px;text-align:right;margin-top:18px">
+      —— 致每一位來到岐朝的人
+    </p>
+
+  </div>
+</dialog>
+
+<!-- 語言提示 -->
+
+<dialog id="languageDialog">
+  <div class="dialog-inner">
+    <button class="dialog-close"
+            aria-label="關閉"
+            onclick="closeDialog('languageDialog')">×</button>
+
+    <div class="language-message">
+      <h2 id="languageTitle"></h2>
+      <p id="languageNotice"></p>
+    </div>
+  </div>
+</dialog>
+
+<!-- 圖片放大 -->
+
+<dialog id="imageDialog">
+  <button class="dialog-close"
+          style="position:absolute;right:15px;top:10px;z-index:2"
+          aria-label="關閉圖片"
+          onclick="closeDialog('imageDialog')">×</button>
+
+  <img id="largeImage" alt="典藏圖像">
+</dialog>
+
+<script>
+
+/* ═══════════════════════════════════
+   王朝與帝王資料
+═══════════════════════════════════ */
+
+const ERAS = [
+  {
+    name: "安元",
+    emperor: "殷崇岳",
+    title: "太祖恭武皇帝",
+    start: 1,
+    length: 12,
+    birth: "建國前約四十年",
+    death: "安元十二年",
+    accession: "四十歲",
+    lifespan: "約五十二歲",
+    reign: "十二年",
+    capital: "雁回城",
+    description:
+      "岐朝開國之君，起於西北岐地。安元年間以戰後民生恢復、地方行政整合及制度初立為重，晚年逐步收攏功臣私人權力，奠定後世王朝根基。"
+  },
+  {
+    name: "和序",
+    emperor: "殷聿璋",
+    title: "太宗文靖皇帝",
+    start: 13,
+    length: 22,
+    birth: "建國前約十四年",
+    death: "和序二十二年",
+    accession: "二十六歲",
+    lifespan: "約四十八歲",
+    reign: "二十二年",
+    capital: "雁回、溯央",
+    description:
+      "太祖之子，承開國基業，長於行政、人事及政治協調。和序年間完善制度、拓展疆域，並於七年遷都溯央，為岐朝國力與文化發展的重要時期。"
+  },
+  {
+    name: "熙曜",
+    emperor: "殷照闕",
+    title: "岐朝末代皇帝",
+    start: 35,
+    length: 30,
+    birth: "安元十二年末",
+    death: "尚待收錄",
+    accession: "二十三歲",
+    lifespan: "尚待收錄",
+    reign: "三十年",
+    capital: "溯央城",
+    description:
+      "太宗之子，繼承和序年間累積的國力與財富。其統治以繁華、藝術興盛及苛酷暴政並存著稱。熙曜三十年，溯央失守，岐朝覆亡。"
+  }
+];
+
+/* ═══════════════════════════════════
+   安元十二年・公開紀事
+═══════════════════════════════════ */
+
+const ANYU = [
+  {
+    title: "建國立朝",
+    category: "政治・皇室",
+    text:
+      "殷崇岳四十歲稱帝，取故地之名為國號，稱岐，定都雁回，改元安元。冊立元配沈素微為皇后，子殷聿璋為皇太子。朝廷封賞開國功臣，暫留部分歸附官吏，優先恢復戰後糧食供應與地方治安。",
+    people: ["殷崇岳","沈素微","殷聿璋"]
+  },
+  {
+    title: "歸田安民",
+    category: "土地・民生",
+    text:
+      "朝廷清查荒田、無主土地及流散人口，推行復耕與流民安置措施，並依各地受災情況減免部分賦稅。惟戰亂中田契散失，土地歸屬難辨，地方亦有不公裁決及田產爭議。",
+    people: ["殷崇岳","顧聞簡"]
+  },
+  {
+    title: "山川通途",
+    category: "交通・商貿",
+    text:
+      "朝廷修復岐地通往中原的道路、橋梁與驛舍，整理關卡及糧運。北境互市與西境商路逐步恢復。溯央憑藉溯水中游的交通條件，漸成重要物資轉運城池。",
+    people: ["許長硯","梁既舟"]
+  },
+  {
+    title: "百地同制",
+    category: "行政・制度",
+    text:
+      "朝廷逐步統一各地戶籍、度量衡、賦稅計算及官文書格式。顧聞簡與陸含章參與制度整理及地方協調。民間學舍、商肆與工坊逐漸恢復，地方行政仍存差異。",
+    people: ["顧聞簡","陸含章"]
+  },
+  {
+    title: "功田之爭",
+    category: "土地・政治",
+    text:
+      "部分開國功臣憑藉官職、財力及地方關係擴張田產，土地兼併問題日益明顯。顧聞簡提出清查田籍之議，朝廷初以勸誡及協調處置相關爭議。",
+    people: ["殷崇岳","顧聞簡","梁既舟","裴守川"]
+  },
+  {
+    title: "重勘田籍",
+    category: "律令・土地",
+    text:
+      "朝廷派遣官員核對田契、戶籍及實際耕作情況，重新審理部分土地爭議。經查證之侵占土地依法處置，合法封賞仍予保留。部分地方文書散失或不全，田產問題未能盡除。",
+    people: ["殷崇岳","顧聞簡"]
+  },
+  {
+    title: "溯水大患",
+    category: "災害・賑濟",
+    text:
+      "夏季溯水暴漲，沿岸農田、村落及道路受損。朝廷開倉賑濟、暫緩部分賦稅，並命許長硯等人修繕水利。救災期間發現多地官糧存量與帳冊不符，朝廷遂擴大調查。",
+    people: ["許長硯","梁既舟","殷崇岳"]
+  },
+  {
+    title: "空廩案",
+    category: "司法・財政",
+    text:
+      "朝廷審理官糧虧空之案，查得多名官員及糧商涉及官糧挪用與帳目不實。開國功臣梁既舟遭削去官爵，沒收違法所得，判處死刑。未涉案家眷不予連坐。此後朝廷加強糧倉及財政監督。",
+    people: ["梁既舟","顧聞簡","陸含章","裴守川"]
+  },
+  {
+    title: "收攏軍權",
+    category: "軍政・制度",
+    text:
+      "朝廷重新整理兵員名冊、軍糧及軍械管理，限制將領未經授權私自調兵、任官及徵取物資。裴守川曾就地方軍務臨時處置權提出意見，後依朝廷安排保留正式軍職。",
+    people: ["裴守川","殷崇岳"]
+  },
+  {
+    title: "修律定職",
+    category: "制度・皇室",
+    text:
+      "朝廷進一步明確地方官吏、將領及勳貴的職權，完善官員交接、糧倉查驗及財政呈報規範。同年，沈皇后病逝，享年約四十七至四十八歲。太祖此後未再立后。",
+    people: ["顧聞簡","沈素微","殷崇岳"]
+  },
+  {
+    title: "儲君參政",
+    category: "皇室・政務",
+    text:
+      "太祖因病逐步將部分日常行政事務交由皇太子殷聿璋處理，重大軍政仍由皇帝裁定。溯央水患後的修繕工程陸續完成，其水陸交通與商業地位日益提高。",
+    people: ["殷崇岳","殷聿璋"]
+  },
+  {
+    title: "太祖崩逝",
+    category: "皇位交接",
+    text:
+      "太祖病逝於雁回宮中，享年約五十二歲。皇太子殷聿璋年二十六，依既定儲君身分繼位，仍沿用安元紀年。朝廷議定廟號太祖，諡恭武皇帝。其後，皇子殷照闕於年末出生。翌年正月，改元和序。",
+    people: ["殷崇岳","殷聿璋","晏知蘅","殷照闕"]
+  }
+];
+
+/* ═══════════════════════════════════
+   和序二十二年・公開紀事
+═══════════════════════════════════ */
+
+const HEXU = [
+  {
+    title: "承業立序",
+    category: "皇室・制度",
+    text:
+      "太宗改元和序，冊立殷照闕為皇太子。延續安元律令及主要行政制度，逐步調整朝廷職權與官員任用。裴守川、顧聞簡、陸含章及許長硯仍於朝廷任職。",
+    people: ["殷聿璋","晏知蘅","殷照闕"]
+  },
+  {
+    title: "勘地察財",
+    category: "財政・都城",
+    text:
+      "朝廷重新清查人口、田產、賦稅及官糧運輸，遣許長硯等人勘察溯央城水土、道路、城防及人口。陸含章參與整理地方行政資料。",
+    people: ["殷聿璋","許長硯","陸含章"]
+  },
+  {
+    title: "議遷新都",
+    category: "都城・軍政",
+    text:
+      "太宗正式提出遷都溯央之議。朝臣就新都交通、地方治理及雁回城防等問題展開討論。同年，開國將領裴守川告老，保留合法封爵及財產，返回岐地。",
+    people: ["殷聿璋","裴守川"]
+  },
+  {
+    title: "營城定役",
+    category: "營造・民生",
+    text:
+      "溯央新都開始擴建，工程包括宮室、官署、糧倉、道路及城防。朝廷區分法定徭役與有償雇工，逐步建立工程查驗及申訴程序。各地工匠、商人與勞工陸續聚集。",
+    people: ["許長硯","殷聿璋"]
+  },
+  {
+    title: "北境雪患",
+    category: "災害・外交",
+    text:
+      "北境部分草原遭遇嚴寒，牲畜大量死亡。朝廷擴大部分互市規模，暫時放寬糧食交易限制。同年，許長硯病逝，其所主持的溯央工程由後續工匠及官員接手。",
+    people: ["殷聿璋","許長硯"]
+  },
+  {
+    title: "官署先遷",
+    category: "行政・水運",
+    text:
+      "溯央主要官署及糧倉陸續完工，部分官員、文書及物資率先遷入。朝廷整頓沿河碼頭、倉儲及船運規範，並確立雁回於遷都後保留祖陵、祭祀及部分軍事職能。",
+    people: ["殷聿璋"]
+  },
+  {
+    title: "溯央新都",
+    category: "遷都・政治",
+    text:
+      "太宗率皇室及中央朝廷正式遷入溯央，溯央自此成為岐朝國都。雁回保留舊都地位，仍為西北重要軍事、商貿及皇室祭祀中心。王朝政治重心由西北山地轉向中原水陸交通中心。",
+    people: ["殷聿璋","晏知蘅","殷照闕"]
+  },
+  {
+    title: "興學選才",
+    category: "教育・取士",
+    text:
+      "朝廷整理地方學舍，擴大薦舉及考核任官途徑。考核內容包括經義、律令、文書及實際政務能力。普通家庭出身者取得官職的途徑逐漸增加。",
+    people: ["殷聿璋"]
+  },
+  {
+    title: "東海通商",
+    category: "疆域・海貿",
+    text:
+      "部分沿海城池納入朝廷更直接的行政管理，地方原有航海及商業習慣多予保留。海上商路逐漸發展，香料、珍珠、染料及海外工藝品流入中原。",
+    people: ["殷聿璋"]
+  },
+  {
+    title: "西境雙城之爭",
+    category: "外交・商道",
+    text:
+      "西境棲礫城與臨陌城因商道收益、水源及往來商隊管轄等問題產生爭議。兩城先後向岐朝尋求政治支持，朝廷分別與其進行商貿及外交往來。",
+    people: ["殷聿璋"]
+  },
+  {
+    title: "西境歸岐",
+    category: "疆域・地方衝突",
+    text:
+      "雙城爭議演變為武裝衝突，商道受阻，部分聚落受損，居民流離。岐朝介入後，棲礫、臨陌先後歸附。朝廷重新安排城防、賦稅及商道管理，西境貿易逐步恢復。",
+    people: ["殷聿璋"]
+  },
+  {
+    title: "邊地立制",
+    category: "地方治理・制度",
+    text:
+      "朝廷整理新納入疆域之人口、田產及商業制度，地方行政逐步納入岐朝律令。同年，開國文臣顧聞簡病逝，其留下的制度文書由朝廷整理保存。",
+    people: ["顧聞簡","殷聿璋"]
+  },
+  {
+    title: "南疆通約",
+    category: "商貿・部族",
+    text:
+      "岐朝與南疆北部若干部族及聚落建立商貿盟約，交換藥材、山貨、布帛、鹽及日用器物。部分首領接受朝廷授予的名義身分，多數部族仍保有自身政治及信仰秩序。",
+    people: ["殷聿璋"]
+  },
+  {
+    title: "溯央文會",
+    category: "文學・藝術",
+    text:
+      "春季，溯央文士舉辦大型民間文會，邀集不同地域文人交流詩文、書畫與音律。都城書肆、學舍及宴集場所逐漸增多，文會成為和序年間具有代表性的文化活動。",
+    people: ["晏知蘅"]
+  },
+  {
+    title: "中原大旱",
+    category: "災害・賑濟",
+    text:
+      "中原部分地域久旱，農田收成減少，糧價上升。朝廷調撥官糧，暫緩部分賦稅及徭役。糧倉監督制度仍在運作，惟部分偏遠地域因交通及行政限制，救濟未能及時抵達。",
+    people: ["殷聿璋"]
+  },
+  {
+    title: "修渠養田",
+    category: "水利・政務",
+    text:
+      "朝廷修繕河渠、蓄水設施及農田灌溉系統。同年，陸含章告老歸里。至此，安元年間五位主要開國臣子皆已去世或退出中央朝廷，政治世代逐步交替。",
+    people: ["陸含章","殷聿璋"]
+  },
+  {
+    title: "海使入京",
+    category: "外交・文化",
+    text:
+      "海外使節經東境港口抵達溯央，雙方交換地方物產、文書及禮品，商議商旅安全與後續交易安排。外來器物、香料及工藝逐漸影響都城生活。",
+    people: ["殷聿璋","殷照闕"]
+  },
+  {
+    title: "藏書與參政",
+    category: "文獻・皇室",
+    text:
+      "晏皇后主持宮中藏書整理，抄錄地方文獻、地理記載、醫藥典籍及工藝圖冊。朝廷亦整理安元以來的行政文書。皇太子殷照闕開始旁聽較為重要的朝政議論。",
+    people: ["晏知蘅","殷照闕"]
+  },
+  {
+    title: "儲君初任",
+    category: "皇室・政務",
+    text:
+      "太宗命皇太子殷照闕承辦部分皇室接待及地方文書事務。儲君權限仍受限制，重大軍政及司法決策由皇帝裁定。",
+    people: ["殷聿璋","殷照闕"]
+  },
+  {
+    title: "國勢方盛",
+    category: "經濟・社會",
+    text:
+      "主要農業地域維持相對穩定的生產，水陸商路、沿海港口及地方手工業持續發展。溯央成為人口、政治與文化高度集中的都城，惟土地兼併、地方貧富差距及官吏貪墨等問題仍存。",
+    people: ["殷聿璋"]
+  },
+  {
+    title: "儲君協政",
+    category: "皇室・政務",
+    text:
+      "太宗因病逐步將部分日常行政事務交由皇太子處理。殷照闕開始接觸更完整的財政、人事及地方行政文書。同年，晏皇后患病。",
+    people: ["殷聿璋","晏知蘅","殷照闕"]
+  },
+  {
+    title: "文靖崩逝",
+    category: "皇位交接",
+    text:
+      "晏皇后病逝於溯央宮中，享年約四十五歲。太宗於同年稍後病逝，享年約四十八歲，廟號太宗，諡文靖皇帝。皇太子殷照闕年二十三，繼承皇位，沿用和序紀年至年末，翌年改元熙曜。",
+    people: ["殷聿璋","晏知蘅","殷照闕"]
+  }
+];
+
+/* ═══════════════════════════════════
+   熙曜紀事
+   僅保留目前展館已整理之公開事件
+   後續可逐年增補
+═══════════════════════════════════ */
+
+const XIYAO = {
+  1: {
+    title: "熙曜改元",
+    category: "皇室・政治",
+    text:
+      "殷照闕繼承太宗皇位，改元熙曜。朝廷延續前朝主要行政制度，以溯央為國都。",
+    people: ["殷照闕"]
+  },
+  3: {
+    title: "一席九族",
+    category: "刑政",
+    text:
+      "熙曜三年，朝中有臣因宴間言語觸怒帝王，禍及宗族。此事為熙曜初年苛酷刑政的代表性紀事之一。",
+    people: ["殷照闕"]
+  },
+  5: {
+    title: "錦花覆雪",
+    category: "宮廷・徭役",
+    text:
+      "冬季，朝廷徵用大量人力與物資，以織物製成花景裝飾宮苑。相關役使造成傷亡，而所造景物未能長久保存。",
+    people: ["殷照闕"]
+  },
+  7: {
+    title: "奪婚之令",
+    category: "皇權・民生",
+    text:
+      "熙曜年間，宮廷徵納美人之事日益增多。此年有已婚女子遭強制徵入宮廷，相關家眷及請願者亦受到牽連。",
+    people: ["殷照闕"]
+  },
+  8: {
+    title: "溯水修渠",
+    category: "水利・營造",
+    text:
+      "朝廷修整溯水部分支渠，改善沿岸農田灌溉及水運條件。",
+    people: ["殷照闕"]
+  },
+  9: {
+    title: "海貿新令",
+    category: "商貿・海運",
+    text:
+      "朝廷頒行海貿新令，海外貿易進一步發展，沿海商業及港口往來日益繁盛。",
+    people: ["殷照闕"]
+  },
+  12: {
+    title: "百戲長宴",
+    category: "宮廷・刑政",
+    text:
+      "熙曜十二年，宮中舉行大型宴集，召集樂工、藝人及各類表演者。相關宴飲活動亦涉及強制役使、刑罰與人命傷亡。",
+    people: ["殷照闕","褚逢春"]
+  },
+  15: {
+    title: "南疆大難",
+    category: "地方・軍政",
+    text:
+      "熙曜年間朝廷對南疆部分部族及傳承者的強制徵取逐步加深，至此年爆發大規模軍事鎮壓，造成地方人口流散與文化傳承受損。",
+    people: ["殷照闕"]
+  },
+  20: {
+    title: "中州水患",
+    category: "災害・地方治理",
+    text:
+      "中州發生水患，地方農業及居民生計受到影響。朝廷與地方官府展開賑濟，長和城於物資調度及地方治理中的地位逐步提高。",
+    people: ["蕭承晏"]
+  },
+  30: {
+    title: "岐亡承興",
+    category: "王朝更迭",
+    text:
+      "熙曜三十年，溯央失守，岐朝中央政權終結。蕭承晏建立承朝，以中州長和城為國都。殷氏六十四年國祚至此告終。",
+    people: ["殷照闕","蕭承晏"]
+  }
+};
+
+/* ═══════════════════════════════════
+   時代回望
+═══════════════════════════════════ */
+
+const REVIEWS = {
+  12: {
+    title: "王朝初定",
+    subtitle: "安元十二年・時代回望",
+    rows: [
+      ["政治",
+       "中央政權初步穩定，地方行政、軍政權限及律令逐漸明確。開國功臣的私人權力受到限制，其家族與地方影響仍然存在。"],
+      ["經濟",
+       "農業及商貿較開國時明顯恢復。岐地仍具物資與軍事地位，溯央逐漸成為重要商業及交通中心。"],
+      ["社會",
+       "大量流民重新取得生計，部分地域恢復安定。土地兼併、貧富差距及行政執行不均等問題仍未盡除。"],
+      ["軍事與外交",
+       "軍政管理初步整合，北境互市及西境商路持續運作，南疆多數部族仍保有自身秩序。"],
+      ["皇室",
+       "太祖與沈皇后皆已去世，殷聿璋順利繼位，皇子殷照闕於安元十二年末出生。"]
+    ],
+    end:
+      "安元十二年完成了岐朝由地方勢力向正式王朝的轉變。太祖所留下的並非毫無缺陷的盛世，而是一個具有穩定根基與發展空間的王朝。和序年間的繁榮，建立於此時累積的制度、人口、物資及政治基礎之上。"
+  },
+
+  34: {
+    title: "山河方盛",
+    subtitle: "和序二十二年・時代回望",
+    rows: [
+      ["政治",
+       "中央行政制度相對成熟，開國舊臣逐步退出政治中心，由新一代官員、地方士族及軍政人員共同運作。皇權高度集中。"],
+      ["疆域",
+       "岐朝掌握中原主要地域，進一步整合東境沿海及西境部分城池。六州格局逐步形成，北境與南疆仍有不同程度的地方自主。"],
+      ["經濟",
+       "農業、水利、商貿、漕運及沿海交易持續發展。溯央成為重要政治、經濟及文化中心，雁回仍具西北軍事及祭祀地位。"],
+      ["文化",
+       "民間文學、書畫、音律、工藝及教育逐漸繁盛。不同地域的人口與文化於都城交會。"],
+      ["皇室",
+       "太宗與晏皇后先後病逝，兩人唯一子嗣殷照闕依既定儲君身分順利繼位。"]
+    ],
+    end:
+      "和序年間為岐朝國力興盛、疆域擴大及文化發展的重要時期。地方積弊並未盡除，國家利益亦非始終建立於公平之上。然而至和序之末，岐朝尚未陷入足以立即覆亡的全面危機。熙曜所承繼的，是一個國力充足、制度成熟且皇權高度集中的王朝。"
+  }
+};
+
+/* ═══════════════════════════════════
+   歷史人物典藏
+   生卒不明者不擅自補寫
+═══════════════════════════════════ */
+
+const PEOPLE = [
+  {
+    name:"殷崇岳",
+    title:"太祖恭武皇帝",
+    era:"安元",
+    birth:"建國前約四十年",
+    death:"安元十二年",
+    role:"岐朝開國皇帝",
+    trait:"樸實務實，重視地方秩序與民生恢復，晚年治政漸趨嚴整。",
+    bio:"出身尋常，發跡於西北岐地。四十歲建國稱帝，定都雁回。安元年間推行土地復耕、行政整合及軍政改革。",
+    end:"安元十二年病逝於雁回宮中，享年約五十二歲。廟號太祖，諡恭武皇帝。",
+    related:["沈素微","殷聿璋","梁既舟","裴守川"],
+    events:[1,8,12]
+  },
+  {
+    name:"沈素微",
+    title:"開國皇后",
+    era:"安元",
+    birth:"生年尚待收錄",
+    death:"安元十年",
+    role:"太祖元配・皇后",
+    trait:"持重細心，長於內廷人員與日常事務管理。",
+    bio:"於岐朝建立以前與殷崇岳成婚，育有一子殷聿璋。安元元年冊立為皇后，逐步建立內廷管理規範。",
+    end:"安元十年病逝，享年約四十七至四十八歲。正式諡號尚待收錄。",
+    related:["殷崇岳","殷聿璋"],
+    events:[1,10]
+  },
+  {
+    name:"梁既舟",
+    title:"開國功臣",
+    era:"安元",
+    birth:"生年尚待收錄",
+    death:"安元八年",
+    role:"財政・糧運",
+    trait:"熟悉商貿、物資調度及財政事務。",
+    bio:"早年曾以私人財物協助殷氏勢力發展。建國後參與官糧運輸及財政管理，後因所掌糧運體系涉及官糧虧空而獲罪。",
+    end:"安元八年空廩案中遭削去官爵，沒收違法所得，依法處死。未涉案家眷不予連坐。",
+    related:["殷崇岳","顧聞簡","裴守川"],
+    events:[3,7,8]
+  },
+  {
+    name:"裴守川",
+    title:"開國將領",
+    era:"安元・和序",
+    birth:"生年尚待收錄",
+    death:"卒年尚待收錄",
+    role:"軍政事務",
+    trait:"重視軍中情誼及地方將領的實務處置權。",
+    bio:"參與岐朝建立及早期軍政事務。安元九年軍權整頓期間，曾就地方將領的臨時處置權提出意見。",
+    end:"和序三年告老，保留合法封爵及財產，返回岐地。",
+    related:["殷崇岳","梁既舟","殷聿璋"],
+    events:[8,9,15]
+  },
+  {
+    name:"顧聞簡",
+    title:"開國文臣",
+    era:"安元・和序",
+    birth:"生年尚待收錄",
+    death:"和序十二年",
+    role:"律令・行政制度",
+    trait:"重視律令、文書及行政規範。",
+    bio:"參與岐朝早期戶籍、田籍、度量衡及官吏制度整理，亦曾參與空廩案審查與後續律令修訂。",
+    end:"和序十二年病逝。其留下的制度文書由朝廷整理，供後續律令修訂參考。",
+    related:["殷崇岳","陸含章","殷聿璋"],
+    events:[4,6,8,10,24]
+  },
+  {
+    name:"陸含章",
+    title:"開國文臣",
+    era:"安元・和序",
+    birth:"生年尚待收錄",
+    death:"卒年尚待收錄",
+    role:"地方行政",
+    trait:"熟悉地方治理、官文書及行政協調。",
+    bio:"原為地方官吏，歸附岐朝後協助整合各地行政制度。安元年間參與空廩案文書調查，和序年間參與遷都前的地方資料整理。",
+    end:"和序十六年告老歸里，保留合法待遇。",
+    related:["顧聞簡","殷崇岳","殷聿璋"],
+    events:[4,8,14,28]
+  },
+  {
+    name:"許長硯",
+    title:"營造與水利",
+    era:"安元・和序",
+    birth:"生年尚待收錄",
+    death:"和序五年",
+    role:"公共工程",
+    trait:"長於營造、道路及水利技藝。",
+    bio:"參與安元年間道路、水利及城防修繕。和序年間奉命勘察溯央，主持新都主要工程規劃。",
+    end:"和序五年病逝。後續工程由其培養的工匠及工程官員接手，部分技術文書由朝廷保存。",
+    related:["殷崇岳","殷聿璋"],
+    events:[3,7,14,16,17]
+  },
+  {
+    name:"殷聿璋",
+    title:"太宗文靖皇帝",
+    era:"安元・和序",
+    birth:"建國前約十四年",
+    death:"和序二十二年",
+    role:"岐朝第二代皇帝",
+    trait:"待人溫和，長於人事安排、政治協調與行政治理。",
+    bio:"太祖與沈皇后之子，安元元年冊立為皇太子，十二年繼位。和序年間完善制度、遷都溯央、拓展疆域，推進水利、商貿與文化發展。",
+    end:"和序二十二年病逝，享年約四十八歲。廟號太宗，諡文靖皇帝。",
+    related:["殷崇岳","沈素微","晏知蘅","殷照闕"],
+    events:[12,13,19,23,34]
+  },
+  {
+    name:"晏知蘅",
+    title:"太宗皇后",
+    era:"安元・和序",
+    birth:"生年尚待收錄",
+    death:"和序二十二年",
+    role:"皇后・藏書整理",
+    trait:"端雅，喜愛文學、書畫及音律。",
+    bio:"出身中原地方士族，安元八年與殷聿璋成婚，後冊立為皇后。和序年間參與內廷管理、宮中藏書及藝術作品整理，育有一子殷照闕。",
+    end:"和序二十二年病逝於溯央宮中，享年約四十五歲。正式諡號尚待收錄。",
+    related:["殷聿璋","殷照闕"],
+    events:[13,26,30,34]
+  },
+  {
+    name:"殷照闕",
+    title:"岐朝末代皇帝",
+    era:"安元・和序・熙曜",
+    birth:"安元十二年末",
+    death:"卒年尚待收錄",
+    role:"岐朝第三代皇帝",
+    trait:"喜好音律、書畫、華服及珍奇器物，具文武之才，治政以苛酷著稱。",
+    bio:"太宗與晏皇后之子，出生於太祖病逝之後。和序元年冊立為皇太子，和序二十二年繼位，翌年改元熙曜。其統治期間繁華與暴政並存。",
+    end:"熙曜三十年，溯央失守，岐朝覆亡。其後事蹟尚待收錄。",
+    related:["殷聿璋","晏知蘅","蕭承晏"],
+    events:[12,34,35,39,46,64]
+  },
+
+  // 熙曜人物：目前僅建立基本索引
+
+  {
+    name:"謝庭衡",
+    title:"朝廷文臣",
+    era:"和序・熙曜",
+    birth:"尚待收錄",
+    death:"尚待收錄",
+    role:"中央政務",
+    trait:"詳細人物資料待增補。",
+    bio:"和序至熙曜年間的朝廷臣子。",
+    end:"尚待收錄。",
+    related:[],
+    events:[]
+  },
+  {
+    name:"聞人序",
+    title:"朝廷諫臣",
+    era:"熙曜",
+    birth:"尚待收錄",
+    death:"尚待收錄",
+    role:"朝廷諫議",
+    trait:"詳細人物資料待增補。",
+    bio:"熙曜年間的朝廷臣子。",
+    end:"尚待收錄。",
+    related:[],
+    events:[]
+  },
+  {
+    name:"褚逢春",
+    title:"宮廷近臣",
+    era:"熙曜",
+    birth:"尚待收錄",
+    death:"尚待收錄",
+    role:"宮廷事務",
+    trait:"詳細人物資料待增補。",
+    bio:"熙曜年間活躍於宮廷的人物。",
+    end:"尚待收錄。",
+    related:["殷照闕"],
+    events:[46]
+  },
+  {
+    name:"霍臨野",
+    title:"邊地將領",
+    era:"和序・熙曜",
+    birth:"尚待收錄",
+    death:"尚待收錄",
+    role:"邊境軍務",
+    trait:"詳細人物資料待增補。",
+    bio:"岐朝中後期的軍事人物。",
+    end:"尚待收錄。",
+    related:[],
+    events:[]
+  },
+  {
+    name:"商若拙",
+    title:"朝廷臣子",
+    era:"熙曜",
+    birth:"尚待收錄",
+    death:"尚待收錄",
+    role:"財政・糧運",
+    trait:"詳細人物資料待增補。",
+    bio:"熙曜年間參與財政事務的人物。",
+    end:"尚待收錄。",
+    related:[],
+    events:[]
+  },
+  {
+    name:"岑無咎",
+    title:"史官",
+    era:"和序・熙曜",
+    birth:"尚待收錄",
+    death:"尚待收錄",
+    role:"史籍・文書",
+    trait:"詳細人物資料待增補。",
+    bio:"岐朝中後期參與史籍與文書整理的人物。",
+    end:"尚待收錄。",
+    related:[],
+    events:[]
+  },
+  {
+    name:"蕭承晏",
+    title:"承朝開國皇帝",
+    era:"熙曜・承朝",
+    birth:"尚待收錄",
+    death:"尚待收錄",
+    role:"地方治理・承朝建立",
+    trait:"詳細人物資料待增補。",
+    bio:"岐朝末年活躍於中州，後建立承朝，以長和城為國都。",
+    end:"承朝後續紀事尚待收錄。",
+    related:["殷照闕"],
+    events:[54,64]
+  }
+];
+
+/* ═══════════════════════════════════
+   山河地理資料
+═══════════════════════════════════ */
+
+const GEO = {
+  "岐州": {
+    type:"六州・西北",
+    description:"位於岐嶺及其東麓，山地、河谷與盆地相間。為岐朝開國根基所在，保有殷氏祖陵及開國舊都雁回。",
+    extra:"物產｜木材、藥材、礦產、山貨",
+    position:"right"
+  },
+  "中州": {
+    type:"六州・北部",
+    description:"地勢平坦，泱水流經其境，農業與陸路商貿發達。北部鄰近草原，具有重要糧食及軍事物資調度地位。",
+    extra:"主要城邑｜長和城",
+    position:"right"
+  },
+  "西州": {
+    type:"六州・西部",
+    description:"多丘陵、河谷及山間通道，與西境諸國往來頻繁。棲礫、臨陌二城於和序年間先後歸附岐朝。",
+    extra:"產業｜農業、跨境商貿、手工業",
+    position:"right"
+  },
+  "溯州": {
+    type:"六州・中南部",
+    description:"溯水流經其境，水陸交通便利，農業、織造與工藝發達。和序七年遷都後，成為王朝政治與文化重心。",
+    extra:"主要城邑｜溯央城",
+    position:"left"
+  },
+  "東州": {
+    type:"六州・東部沿海",
+    description:"沿海平原與河口港灣相間，為中原與海外諸國往來的重要門戶。漁業、造船及海運商貿興盛。",
+    extra:"產業｜漁業、造船、海外貿易",
+    position:"left"
+  },
+  "南州": {
+    type:"六州・南部",
+    description:"位於蒼虞山脈北側及部分山間地域，為岐朝與南疆諸部接觸的重要區域。南州屬正式行政區，與廣義南疆並非同一概念。",
+    extra:"物產｜藥材、木材、香料、山貨",
+    position:"top"
+  },
+  "岐嶺": {
+    type:"自然地理・山脈",
+    description:"位於大陸西北部，山間具有河谷、盆地、充足水源及天然通道。岐地為殷氏發跡之地，亦為岐朝國號來源。",
+    extra:"相關城邑｜雁回城",
+    position:"right"
+  },
+  "蒼虞山脈": {
+    type:"自然地理・山脈",
+    description:"位於大陸南部，山勢連綿，林木茂盛，河谷深廣。山間仍有商道與聚落，並非完全封閉的天然疆界。",
+    extra:"相關地域｜南州、南疆諸部",
+    position:"top"
+  },
+  "泱水": {
+    type:"自然地理・河流",
+    description:"位於中原偏北，主要流經中州。流域耕地廣闊，與北部陸路商道共同支撐地方農業及物資流通。",
+    extra:"相關城邑｜長和城",
+    position:"right"
+  },
+  "溯水": {
+    type:"自然地理・河流",
+    description:"位於中原偏南，連接中原南部與東部沿海。流域農業、水運及商業發達，溯央城位於其中游。",
+    extra:"相關紀事｜安元七年溯水大患",
+    position:"left"
+  },
+  "東海": {
+    type:"自然地理・海域",
+    description:"位於大陸東部，沿岸分布港口、漁村及商業城市。海上商路連接不同國家與文明。",
+    extra:"相關紀事｜和序九年、熙曜九年",
+    position:"left"
+  },
+  "北境草原": {
+    type:"周邊地域・草原諸部",
+    description:"位於中州及岐州以北。各部具有不同政治組織與文化傳承，部分時期形成聯盟，與岐朝存在互市、外交及軍事往來。",
+    extra:"主要交易｜馬匹、皮毛、糧食、布帛",
+    position:"right"
+  },
+  "西境諸國": {
+    type:"周邊地域・獨立諸國",
+    description:"位於西州以西，由不同獨立政權構成，透過山間道路及河谷商道與岐朝往來。",
+    extra:"具體國名與疆界尚待收錄",
+    position:"right"
+  },
+  "南疆": {
+    type:"周邊地域・山地諸部",
+    description:"主要分布於蒼虞山脈及其以南。各部具有不同語言、文化、信仰及治理方式，並非單一民族或統一國家。",
+    extra:"部分地域與岐朝具有商貿或臣屬關係",
+    position:"top"
+  },
+  "雁回城": {
+    type:"城邑・開國舊都",
+    description:"位於岐嶺東麓，為安元年間國都。和序七年遷都後，仍保有殷氏祖陵、祭祀及部分軍事職能。",
+    extra:"所屬行政區｜岐州",
+    position:"right"
+  },
+  "溯央城": {
+    type:"城邑・中後期國都",
+    description:"位於溯水中游，因水運與商貿發展。和序七年成為國都，至熙曜三十年失守。",
+    extra:"所屬行政區｜溯州",
+    position:"left"
+  },
+  "長和城": {
+    type:"城邑・北部重城",
+    description:"位於中州北部、泱水流域，鄰近北境。岐朝末年政治地位逐步提高，後成為承朝開國國都。",
+    extra:"所屬行政區｜中州",
+    position:"right"
+  }
+};
+
+const CITIES = {
+  "雁回城": {
+    subtitle:"岐州・西北山城",
+    text:"雁回城於岐朝建立以前便已存在，為岐地重要聚落與商貿中心。相傳城名源於秋季群雁循山間河谷往來之景。太祖以此建國定都，安元年間為王朝政治及軍事中心。和序七年遷都後，仍保有舊都地位、殷氏祖陵、宗族祭祀及部分軍事設施。",
+    status:"安元國都・和序以後之舊都"
+  },
+  "溯央城": {
+    subtitle:"溯州・水陸商都",
+    text:"溯央位於溯水中游，早於岐朝建立便已存在。安元年間因水運及商貿逐漸發展，和序年間擴建官署、宮城及交通設施。和序七年正式成為國都，為岐朝中後期政治、經濟、文化與藝術中心。熙曜三十年，溯央失守。",
+    status:"和序七年至熙曜末年的國都"
+  },
+  "長和城": {
+    subtitle:"中州・北部平原重城",
+    text:"長和城位於中州北部、泱水流域，鄰近北境但並非邊塞城池。地勢開闊，農業與陸路交通發達。熙曜末年，隨地方治理力量及中州政治地位提高，長和逐漸成為重要政治重心。岐亡後，蕭承晏建立承朝，以長和為國都。",
+    status:"岐朝地方重城・承朝開國國都"
+  }
+};
+
+/* ═══════════════════════════════════
+   正式史籍預留區
+   不將展館導讀冒充史籍原文
+═══════════════════════════════════ */
+
+const BOOKS = {
+  "本紀": [
+    {title:"太祖本紀",text:""},
+    {title:"太宗本紀",text:""},
+    {title:"末帝本紀",text:""}
+  ],
+  "世家": [],
+  "列傳": [],
+  "表": [],
+  "志": []
+};
+
+/* ═══════════════════════════════════
+   網頁運作
+═══════════════════════════════════ */
+
+let currentYear = 1;
+let currentEra = 0;
+let currentPerson = "殷崇岳";
+let peopleFilter = "全部";
+let routeVisible = false;
+let activeGeo = "";
+let activePage = "home";
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#39;");
+}
+
+function safeURL(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value, location.href);
+    if (["https:","http:"].includes(url.protocol)) {
+      return url.href;
+    }
+  } catch {}
+  return "";
+}
+
+function setBackground(element,url) {
+  const src = safeURL(url);
+  if (src) {
+    element.style.backgroundImage =
+      `url(${JSON.stringify(src)})`;
+  }
+}
+
+function cnYear(n) {
+  const nums = [
+    "零","一","二","三","四",
+    "五","六","七","八","九"
+  ];
+
+  if (n === 1) return "元";
+  if (n < 10) return nums[n];
+  if (n === 10) return "十";
+
+  const tens = Math.floor(n/10);
+  const ones = n%10;
+
+  return (tens === 1 ? "" : nums[tens])
+    + "十" + (ones ? nums[ones] : "");
+}
+
+function getEra(year) {
+  return year <= 12 ? 0 : year <= 34 ? 1 : 2;
+}
+
+function getYearName(year) {
+  const era = ERAS[getEra(year)];
+  return era.name + cnYear(year-era.start+1) + "年";
+}
+
+function getEvent(year) {
+  if (year <= 12) return ANYU[year-1];
+  if (year <= 34) return HEXU[year-13];
+  return XIYAO[year-34] || null;
+}
+
+function enterMuseum() {
+  $("entrance").classList.add("departed");
+  $("entrance").inert = true;
+  $("museum").inert = false;
+  document.body.classList.remove("locked");
+  window.scrollTo(0,0);
+
+  const video = $("homeVideo");
+  if (video) video.play().catch(()=>{});
+}
+
+function returnPoster() {
+  $("entrance").classList.remove("departed");
+  $("entrance").inert = false;
+  $("museum").inert = true;
+  document.body.classList.add("locked");
+  $("entrance").focus();
+
+  const video = $("homeVideo");
+  if (video) video.pause();
+}
+
+function showPage(name) {
+  const page = $("page-"+name);
+  if (!page) return;
+
+  activePage = name;
+
+  document.querySelectorAll(".page").forEach(el=>{
+    el.classList.toggle("active",el===page);
+  });
+
+  document.querySelectorAll(".main-nav button").forEach(el=>{
+    el.classList.toggle("active",el.dataset.page===name);
+  });
+
+  window.scrollTo({top:0,behavior:"instant"});
+
+  const video = $("homeVideo");
+
+  if (video) {
+    if (name==="home") video.play().catch(()=>{});
+    else video.pause();
+  }
+
+  if (name==="timeline") renderTimeline();
+}
+
+function toggleLanguage() {
+  const menu = $("languageMenu");
+  menu.hidden = !menu.hidden;
+  $("languageTrigger").setAttribute(
+    "aria-expanded",String(!menu.hidden)
+  );
+}
+
+function chooseLanguage(lang) {
+  $("languageMenu").hidden = true;
+  $("languageTrigger").setAttribute("aria-expanded","false");
+
+  if (lang==="zh") return;
+
+  const messages = {
+    en:["English","The English translation is not yet available."],
+    ko:["한국어","한국어 번역은 아직 준비되지 않았습니다."],
+    ja:["日本語","日本語版はまだ準備中です。"]
+  };
+
+  $("languageTitle").textContent = messages[lang][0];
+  $("languageNotice").textContent = messages[lang][1];
+  $("languageDialog").showModal();
+}
+
+function openCreatorGuide() {
+  $("creatorDialog").showModal();
+}
+
+function closeDialog(id) {
+  $(id).close();
+}
+
+/* 肖像共用 */
+
+function portraitHTML(name) {
+  const url = safeURL(ASSETS.portraits[name]);
+
+  return `
+    <div class="portrait">
+      <div class="portrait-placeholder">
+        <span>${escapeHTML(name[0])}</span>
+        <small>肖像待收錄</small>
+      </div>
+      ${url ? `
+        <img src="${escapeHTML(url)}"
+             alt="${escapeHTML(name)}肖像"
+             loading="lazy"
+             onerror="this.remove()">
+      ` : ""}
+    </div>
+    <div class="portrait-caption">
+      ${escapeHTML(name)}・人物繪像
+    </div>
+  `;
+}
+
+/* 史籍閱讀室 */
+
+function archiveMode(mode) {
+  ["book","guide","people"].forEach(name=>{
+    $("archive-"+name).hidden = name!==mode;
+  });
+
+  document.querySelectorAll("#archiveTabs button")
+    .forEach(button=>{
+      button.classList.toggle(
+        "active",button.dataset.mode===mode
+      );
+    });
+
+  if (mode==="people") renderPeopleIndex();
+}
+
+function selectVolume(name,button) {
+  document.querySelectorAll("#volumeIndex button")
+    .forEach(el=>el.classList.toggle("active",el===button));
+
+  const chapters = BOOKS[name];
+
+  $("bookContent").innerHTML = `
+    <span class="eyebrow">岐書・${name}</span>
+    <h2>${name}</h2>
+    <div class="archive-note">
+      正式史籍尚在編纂中。
+      本館將於篇章完成後收錄原文及白話譯文。
+    </div>
+    <div class="chapter-list">
+      ${chapters.map((chapter,index)=>`
+        <button onclick="readChapter('${name}',${index})">
+          ${escapeHTML(chapter.title)}
+          <span class="muted">→</span>
+        </button>
+      `).join("")}
+    </div>
+    ${!chapters.length ? `
+      <p>此卷尚未正式收錄篇章。</p>
+    ` : ""}
+    ${name==="列傳" ? `
+      <button class="text-button"
+              onclick="archiveMode('people')">
+        前往歷史人物小傳 →
+      </button>
+    ` : ""}
+  `;
+}
+
+function readChapter(volume,index) {
+  const chapter = BOOKS[volume][index];
+
+  $("bookContent").innerHTML = `
+    <button class="text-button"
+            onclick="selectVolume('${volume}',
+              document.querySelector('#volumeIndex button.active'))">
+      ← 返回篇目
+    </button>
+    <h2>${escapeHTML(chapter.title)}</h2>
+    <p>${chapter.text
+      ? escapeHTML(chapter.text).replaceAll("\n","<br>")
+      : "此篇原文尚未正式收錄。"}</p>
+  `;
+}
+
+function selectGuide(mode,button) {
+  document.querySelectorAll("#guideIndex button")
+    .forEach(el=>el.classList.toggle("active",el===button));
+
+  const content = $("guideContent");
+
+  if (mode==="overview") {
+    content.innerHTML = `
+      <span class="eyebrow">展館導讀</span>
+      <h2>岐朝概覽</h2>
+      <p>
+        岐朝皇族為殷氏，歷三帝三世，
+        父子相承，國祚六十四年。
+        太祖殷崇岳出身尋常，發跡於西北岐地。
+        憑藉地方經營、政治整合及時局變遷，
+        於四十歲建立岐朝，定都雁回。
+      </p>
+      <div class="rule"></div>
+      <p>
+        安元十二年為王朝建立及制度初立時期；
+        和序二十二年為疆域拓展與國力興盛時期；
+        熙曜三十年則為岐朝最後的統治時期。
+        三代帝王各使用一個年號，
+        皇位交接依踰年改元制度辦理。
+      </p>
+      <div class="rule"></div>
+      <button class="text-button"
+              onclick="showPage('timeline')">
+        前往王朝紀年 →
+      </button>
+    `;
+    return;
+  }
+
+  if (mode==="geography") {
+    content.innerHTML = `
+      <span class="eyebrow">展館導讀</span>
+      <h2>山河沿革</h2>
+      <p>
+        岐朝位於中原大陸，西北多山，
+        北部為平原與草原交界，
+        中南部水系發達，東部臨海，
+        南部則為蒼虞群山及南疆諸部聚居之地。
+        岐朝並非天下唯一的國家。
+      </p>
+      <div class="rule"></div>
+      <p>
+        安元年間以整合中原及恢復地方秩序為重。
+        和序七年遷都溯央，
+        中後期逐步形成全盛六州格局。
+        熙曜前中期大致延續既有疆域，
+        末年地方與中央的關係逐漸改變。
+        岐亡後，承朝定都長和，
+        政治重心轉向北部平原。
+      </p>
+      <button class="text-button" onclick="openAtlas()">
+        閱覽山河輿圖 →
+      </button>
+    `;
+    return;
+  }
+
+  const index = mode==="anyu" ? 0 : mode==="hexu" ? 1 : 2;
+  const era = ERAS[index];
+
+  let html = `
+    <span class="eyebrow">王朝編年・0${index+1}</span>
+    <h2>${era.name}紀事</h2>
+    <p>${escapeHTML(era.description)}</p>
+    <div class="rule"></div>
+  `;
+
+  for (let n=1;n<=era.length;n++) {
+    const year = era.start+n-1;
+    const event = getEvent(year);
+
+    html += `
+      <details class="archive-event"
+               style="border-bottom:1px solid var(--line)">
+        <summary style="padding:16px 0;cursor:pointer;font-size:13px">
+          ${era.name}${cnYear(n)}年　
+          ${event ? escapeHTML(event.title) : "尚待收錄"}
+        </summary>
+        <p style="padding:0 0 18px">
+          ${event ? escapeHTML(event.text)
+            : "此年公開紀事尚待整理。"}
+        </p>
+        <button class="text-button"
+                style="margin-bottom:18px"
+                onclick="jumpYear(${year})">
+          前往紀年 →
+        </button>
+      </details>
+    `;
+  }
+
+  content.innerHTML = html;
+}
+
+/* 歷史人物索引 */
+
+function filterPeople(era,button) {
+  peopleFilter = era;
+
+  document.querySelectorAll("#peopleFilters button")
+    .forEach(el=>el.classList.toggle("active",el===button));
+
+  renderPeopleIndex();
+}
+
+function renderPeopleIndex() {
+  const search = $("personSearch").value.trim();
+
+  const list = PEOPLE.filter(person=>{
+    const matchesEra =
+      peopleFilter==="全部" || person.era.includes(peopleFilter);
+
+    const matchesSearch =
+      !search ||
+      (person.name+person.title+person.role).includes(search);
+
+    return matchesEra && matchesSearch;
+  });
+
+  if (!list.length) {
+    $("personIndex").innerHTML =
+      '<p class="muted" style="font-size:12px">未找到人物</p>';
+
+    $("personContent").innerHTML =
+      '<p class="muted">沒有符合目前搜尋條件的人物。</p>';
+    return;
+  }
+
+  if (!list.some(person=>person.name===currentPerson)) {
+    currentPerson = list[0].name;
+  }
+
+  $("personIndex").innerHTML = list.map(person=>`
+    <button class="${person.name===currentPerson ? "active":""}"
+            onclick="selectPerson('${person.name}')">
+      ${escapeHTML(person.name)}
+      <small>${escapeHTML(person.title)}</small>
+    </button>
+  `).join("");
+
+  renderPerson();
+}
+
+function selectPerson(name) {
+  currentPerson = name;
+  renderPeopleIndex();
+}
+
+function renderPerson() {
+  const person = PEOPLE.find(p=>p.name===currentPerson);
+  if (!person) return;
+
+  $("personContent").innerHTML = `
+    <div class="person-heading">
+      <div>${portraitHTML(person.name)}</div>
+
+      <div>
+        <span class="eyebrow">${escapeHTML(person.era)}</span>
+        <h2>${escapeHTML(person.name)}</h2>
+
+        <div class="muted"
+             style="font-size:12px;margin-bottom:12px">
+          ${escapeHTML(person.title)}
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>生於</dt>
+            <dd>${escapeHTML(person.birth)}</dd>
+          </div>
+          <div class="fact">
+            <dt>卒於</dt>
+            <dd>${escapeHTML(person.death)}</dd>
+          </div>
+          <div class="fact">
+            <dt>身分</dt>
+            <dd>${escapeHTML(person.role)}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="bio-section">
+      <h3>人物風貌</h3>
+      <p>${escapeHTML(person.trait)}</p>
+    </div>
+
+    <div class="bio-section">
+      <h3>生平紀事</h3>
+      <p>${escapeHTML(person.bio)}</p>
+    </div>
+
+    <div class="bio-section">
+      <h3>晚年與歸宿</h3>
+      <p>${escapeHTML(person.end)}</p>
+    </div>
+
+    ${person.related.length ? `
+      <div class="bio-section">
+        <h3>相關人物</h3>
+        <div class="related-links">
+          ${person.related.map(name=>`
+            <button onclick="openPerson('${name}')">
+              ${escapeHTML(name)} ↗
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    ` : ""}
+
+    ${person.events.length ? `
+      <div class="bio-section">
+        <h3>相關紀事</h3>
+        <div class="related-links">
+          ${person.events.map(year=>`
+            <button onclick="jumpYear(${year})">
+              ${getYearName(year)}・
+              ${escapeHTML(getEvent(year)?.title || "紀事")} ↗
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    ` : ""}
+  `;
+}
+
+function openPeopleArchive() {
+  showPage("archive");
+  archiveMode("people");
+}
+
+function openPerson(name) {
+  peopleFilter = "全部";
+  $("personSearch").value = "";
+
+  document.querySelectorAll("#peopleFilters button")
+    .forEach((el,i)=>el.classList.toggle("active",i===0));
+
+  currentPerson = name;
+  openPeopleArchive();
+}
+
+/* 王朝紀年 */
+
+function selectEra(index) {
+  setYear(ERAS[index].start);
+}
+
+function setYear(year) {
+  currentYear = Math.max(1,Math.min(64,year));
+  currentEra = getEra(currentYear);
+  renderTimeline();
+}
+
+function moveYear(amount) {
+  setYear(currentYear+amount);
+}
+
+function jumpYear(year) {
+  setYear(year);
+  showPage("timeline");
+}
+
+function renderEmperor() {
+  const era = ERAS[currentEra];
+
+  $("emperorOverview").innerHTML = `
+    <div class="emperor-layout">
+
+      <div>${portraitHTML(era.emperor)}</div>
+
+      <div class="emperor-info">
+
+        <span class="eyebrow">${escapeHTML(era.title)}</span>
+        <h2>${escapeHTML(era.emperor)}</h2>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>生於</dt>
+            <dd>${escapeHTML(era.birth)}</dd>
+          </div>
+
+          <div class="fact">
+            <dt>卒於</dt>
+            <dd>${escapeHTML(era.death)}</dd>
+          </div>
+
+          <div class="fact">
+            <dt>即位</dt>
+            <dd>${escapeHTML(era.accession)}</dd>
+          </div>
+
+          <div class="fact">
+            <dt>在位</dt>
+            <dd>${escapeHTML(era.reign)}</dd>
+          </div>
+
+          <div class="fact">
+            <dt>年號</dt>
+            <dd>${era.name}元年至${cnYear(era.length)}年</dd>
+          </div>
+
+          <div class="fact">
+            <dt>國都</dt>
+            <dd>${escapeHTML(era.capital)}</dd>
+          </div>
+        </dl>
+
+        <p class="emperor-description">
+          ${escapeHTML(era.description)}
+        </p>
+
+        <button class="text-button"
+                onclick="openPerson('${era.emperor}')">
+          閱覽完整小傳 →
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderTimeline() {
+  const era = ERAS[currentEra];
+  const localYear = currentYear-era.start+1;
+  const event = getEvent(currentYear);
+
+  document.querySelectorAll(".era-button").forEach(button=>{
+    button.classList.toggle(
+      "active",Number(button.dataset.era)===currentEra
+    );
+  });
+
+  // 同一時期滑動時不重複載入肖像
+
+  if ($("emperorOverview").dataset.era!==String(currentEra)) {
+    renderEmperor();
+    $("emperorOverview").dataset.era=String(currentEra);
+  }
+
+  $("timelineRange").value = currentYear;
+  $("timelineRange").setAttribute(
+    "aria-valuetext",getYearName(currentYear)
+  );
+
+  $("yearStrip").innerHTML = Array.from(
+    {length:era.length},(_,i)=>{
+      const absolute = era.start+i;
+
+      return `
+        <button
+          class="year-button
+          ${absolute===currentYear ? "active":""}
+          ${getEvent(absolute) ? "recorded":""}"
+          data-year="${absolute}"
+          onclick="setYear(${absolute})">
+          ${cnYear(i+1)}年
+        </button>
+      `;
+    }
+  ).join("");
+
+  const selected = $("yearStrip").querySelector(".active");
+
+  if (selected) {
+    $("yearStrip").scrollLeft =
+      selected.offsetLeft
+      - $("yearStrip").offsetLeft
+      - $("yearStrip").clientWidth/2
+      + selected.clientWidth/2;
+  }
+
+  $("yearNumber").textContent =
+    String(localYear).padStart(2,"0");
+
+  $("yearLabel").textContent =
+    `${era.name}${cnYear(localYear)}年`;
+
+  $("eventCategory").textContent =
+    event ? event.category : "史料整理中";
+
+  $("eventTitle").textContent =
+    event ? event.title : "紀事尚待收錄";
+
+  $("eventText").textContent =
+    event ? event.text :
+    "此年公開歷史紀事尚未完成整理。未收錄之處不代表當年未曾發生其他事件。";
+
+  $("eventPeople").innerHTML =
+    (event?.people || []).map(name=>`
+      <button onclick="openPerson('${name}')">
+        ${escapeHTML(name)} ↗
+      </button>
+    `).join("");
+
+  $("prevYear").disabled = currentYear===1;
+  $("nextYear").disabled = currentYear===64;
+
+  renderReview();
+  renderMap();
+}
+
+function renderReview() {
+  const review = REVIEWS[currentYear];
+
+  if (!review) {
+    $("eraReview").innerHTML = "";
+    return;
+  }
+
+  $("eraReview").innerHTML = `
+    <details class="era-review">
+      <summary>閱覽此時的山河・時代回望</summary>
+
+      <div class="review-inner">
+        <span class="eyebrow">${review.subtitle}</span>
+        <h3>${review.title}</h3>
+
+        ${review.rows.map((row,i)=>`
+          <div class="review-row">
+            <span>${String(i+1).padStart(2,"0")}</span>
+            <strong style="font-weight:500">${row[0]}</strong>
+            <p>${escapeHTML(row[1])}</p>
+          </div>
+        `).join("")}
+
+        <p class="review-end">${escapeHTML(review.end)}</p>
+
+        <p class="muted"
+           style="text-align:center;font-size:12px;margin-top:25px">
+          —— ${ERAS[currentEra].name}篇終 ——
+        </p>
+      </div>
+    </details>
+  `;
+}
+
+/* 山河輿圖 */
+
+function openAtlas() {
+  showPage("timeline");
+
+  requestAnimationFrame(()=>{
+    $("atlas").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  });
+}
+
+function goMigration() {
+  routeVisible = true;
+  setYear(19);
+  openAtlas();
+}
+
+function toggleRoute() {
+  routeVisible = !routeVisible;
+  renderMap();
+}
+
+function renderMap() {
+  const capital = currentYear<19 ? "雁回城" : "溯央城";
+
+  $("mapEraLabel").textContent =
+    currentYear===64
+      ? "熙曜三十年｜溯央失守，王朝終結"
+      : getYearName(currentYear)+"｜國都："+capital;
+
+  const ring = $("capitalRing");
+
+  ring.setAttribute("cx",capital==="雁回城" ? 220 : 425);
+  ring.setAttribute("cy",capital==="雁回城" ? 193 : 330);
+
+  // 末年不指定精確失守日期
+
+  ring.style.strokeDasharray =
+    currentYear===64 ? "3 3" : "none";
+
+  $("migrationRoute").style.display =
+    routeVisible || currentYear===19 ? "" : "none";
+
+  $("routeToggle").textContent =
+    routeVisible ? "隱藏遷都路線" : "顯示遷都路線";
+
+  if (activeGeo) showMapInfo(activeGeo);
+}
+
+function showMapInfo(name) {
+  const data = GEO[name];
+  if (!data) return;
+
+  activeGeo = name;
+
+  const tooltip = $("mapTooltip");
+
+  tooltip.classList.toggle("left",data.position==="left");
+  tooltip.classList.toggle("top",data.position==="top");
+
+  $("geoType").textContent = data.type;
+  $("geoName").textContent = name;
+  $("geoDescription").textContent = data.description;
+
+  let extra = data.extra;
+
+  if (name==="雁回城") {
+    extra += currentYear<19
+      ? "｜當時國都"
+      : "｜開國舊都";
+  }
+
+  if (name==="溯央城") {
+    extra += currentYear<19
+      ? "｜尚未遷都"
+      : currentYear===64
+        ? "｜此年失守"
+        : "｜當時國都";
+  }
+
+  if (name==="長和城") {
+    extra += "｜非岐朝國都";
+  }
+
+  $("geoExtra").textContent = extra;
+  tooltip.hidden = false;
+
+  const isRegion = document.querySelector(
+    `.map-region[data-geo="${name}"]`
+  );
+
+  document.querySelectorAll(".map-region").forEach(path=>{
+    const selected = path.dataset.geo===name;
+
+    path.classList.toggle("selected",selected);
+    path.classList.toggle("dimmed",!!isRegion && !selected);
+  });
+
+  if (CITIES[name]) selectCity(name);
+}
+
+function closeMapInfo() {
+  activeGeo = "";
+  $("mapTooltip").hidden = true;
+
+  document.querySelectorAll(".map-region").forEach(path=>{
+    path.classList.remove("selected","dimmed");
+  });
+}
+
+function selectCity(name) {
+  const city = CITIES[name];
+  if (!city) return;
+
+  document.querySelectorAll(".city-tabs button")
+    .forEach(button=>{
+      button.classList.toggle(
+        "active",button.dataset.city===name
+      );
+    });
+
+  $("cityDescription").innerHTML = `
+    <span class="eyebrow">${escapeHTML(city.subtitle)}</span>
+    <h3>${escapeHTML(name)}</h3>
+    <p>${escapeHTML(city.text)}</p>
+    <p style="font-size:12px;color:var(--gold);margin-top:15px">
+      ${escapeHTML(city.status)}
+    </p>
+  `;
+}
+
+/* 初始化 */
+
+function initialize() {
+  setBackground($("posterArt"),ASSETS.entrance);
+
+  setBackground(
+    $("characterArt"),
+    ASSETS.exhibition.portrait || ASSETS.exhibition.cover
+  );
+
+  setBackground($("exhibitHero"),ASSETS.exhibition.cover);
+
+  const homeVideo = safeURL(ASSETS.homeVideo);
+  const homeImage = safeURL(ASSETS.homeImage);
+
+  if (homeVideo) {
+    const video = document.createElement("video");
+
+    video.id = "homeVideo";
+    video.src = homeVideo;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+
+    if (homeImage) video.poster = homeImage;
+
+    video.addEventListener("error",()=>{
+      video.remove();
+
+      if (homeImage) {
+        const img = document.createElement("img");
+        img.src = homeImage;
+        img.alt = "岐朝首頁主視覺";
+        $("homeMedia").appendChild(img);
+      }
+    });
+
+    $("homeMedia").appendChild(video);
+
+  } else if (homeImage) {
+    const img = document.createElement("img");
+    img.src = homeImage;
+    img.alt = "岐朝首頁主視覺";
+    $("homeMedia").appendChild(img);
+  }
+
+  const characterURL = safeURL(ASSETS.exhibition.characterUrl);
+
+  if (characterURL) {
+    $("characterPlay").innerHTML = `
+      <a class="text-button"
+         style="display:inline-block;margin-top:15px"
+         href="${escapeHTML(characterURL)}"
+         target="_blank"
+         rel="noopener noreferrer">
+        進入角色故事 ↗
+      </a>
+    `;
+  }
+
+  ASSETS.exhibition.gallery.filter(Boolean).forEach(url=>{
+    const src = safeURL(url);
+    if (!src) return;
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "特展典藏圖像";
+    img.loading = "lazy";
+    img.tabIndex = 0;
+
+    const open = ()=>{
+      $("largeImage").src = src;
+      $("imageDialog").showModal();
+    };
+
+    img.addEventListener("click",open);
+
+    img.addEventListener("keydown",event=>{
+      if (event.key==="Enter") open();
+    });
+
+    img.addEventListener("error",()=>img.remove());
+
+    $("exhibitGallery").appendChild(img);
+  });
+
+  $("entrance").addEventListener("click",enterMuseum);
+
+  $("entrance").addEventListener("keydown",event=>{
+    if (event.key==="Enter" || event.key===" ") {
+      event.preventDefault();
+      enterMuseum();
+    }
+  });
+
+  document.querySelectorAll("[data-geo]").forEach(element=>{
+    const name = element.dataset.geo;
+
+    element.setAttribute("tabindex","0");
+    element.setAttribute("role","button");
+    element.setAttribute("aria-label",name);
+
+    element.addEventListener("click",event=>{
+      event.stopPropagation();
+      showMapInfo(name);
+    });
+
+    element.addEventListener("keydown",event=>{
+      if (event.key==="Enter" || event.key===" ") {
+        event.preventDefault();
+        showMapInfo(name);
+      }
+    });
+  });
+
+  $("geoIndex").innerHTML = Object.keys(GEO)
+    .filter(name=>!CITIES[name])
+    .map(name=>`
+      <button onclick="showMapInfo('${name}')">
+        ${escapeHTML(name)}
+      </button>
+    `).join("");
+
+  document.addEventListener("click",event=>{
+    if (!event.target.closest(".language")) {
+      $("languageMenu").hidden = true;
+      $("languageTrigger").setAttribute("aria-expanded","false");
+    }
+  });
+
+  document.addEventListener("keydown",event=>{
+    if (event.key==="Escape") {
+      closeMapInfo();
+      $("languageMenu").hidden = true;
+      $("languageTrigger").setAttribute("aria-expanded","false");
+    }
+  });
+
+  document.querySelectorAll("dialog").forEach(dialog=>{
+    dialog.addEventListener("click",event=>{
+      if (event.target===dialog) {
+        const rect = dialog.getBoundingClientRect();
+
+        if (
+          event.clientX<rect.left ||
+          event.clientX>rect.right ||
+          event.clientY<rect.top ||
+          event.clientY>rect.bottom
+        ) dialog.close();
+      }
+    });
+  });
+
+  selectVolume(
+    "本紀",
+    document.querySelector("#volumeIndex button")
+  );
+
+  selectGuide(
+    "overview",
+    document.querySelector("#guideIndex button")
+  );
+
+  renderPeopleIndex();
+  renderTimeline();
+  selectCity("雁回城");
+}
+
+initialize();
+
+</script>
+</body>
+</html>
